@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planificador Estudio ASIR</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dark: #0284c7;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 16px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.4rem; color: var(--accent); }
+    .subtitle { font-size: 0.85rem; color: var(--muted); }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .dot.ok { background: var(--ok); }
+    .dot.busy { background: var(--warn); }
+    .dot.err { background: var(--err); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .sync-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 680px) {
+      .sync-grid { grid-template-columns: 1fr; }
+    }
+    input, select {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      width: 100%;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    button {
+      background: var(--accent-dark);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    button:hover { opacity: 0.9; }
+    button.secondary {
+      background: #334155;
+      color: var(--text);
+    }
+    button.danger {
+      background: transparent;
+      color: var(--err);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 8px;
+      font-size: 0.78rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--muted);
+    }
+    .progress-bar {
+      height: 10px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-dark), var(--ok));
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .add-form {
+      display: grid;
+      grid-template-columns: 150px 1fr 140px auto;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 720px) {
+      .add-form { grid-template-columns: 1fr; }
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--accent-dark);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .module-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .module-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .module-title h2 {
+      font-size: 1rem;
+      color: var(--accent);
+    }
+    .module-count {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0f172a;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+    }
+    .task-item:hover { border-color: var(--border); }
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      flex: 1;
+      cursor: pointer;
+    }
+    .task-left input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+    .task-text { font-size: 0.88rem; }
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .task-date {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--warn);
+      margin-top: 2px;
+    }
+    .task-item.done .task-date { color: var(--muted); }
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <h1>Planificador Estudio ASIR</h1>
+      <div class="subtitle">Seguimiento sincronizado entre móvil y PC</div>
+    </div>
+    <div class="sync-badge" id="syncBadge">
+      <span class="dot" id="syncDot"></span>
+      <span id="syncText">Sin token configurado</span>
+    </div>
+  </header>
+
+  <!-- Panel de sincronización con GitHub Gist -->
+  <section class="panel">
+    <div class="panel-header" onclick="toggleSyncPanel()">
+      <span>☁️ Configuración GitHub Gist (Sincronización en la nube)</span>
+      <span id="toggleIcon">▼</span>
+    </div>
+    <div id="syncBody">
+      <div class="sync-grid">
+        <input type="password" id="ghToken" placeholder="Pega aquí tu GitHub Token (ghp_...)" />
+        <input type="text" id="ghGistId" value="84136446ac27e76fba2cb6fe0e370746" placeholder="Gist ID" />
+        <button onclick="saveCredentialsAndPull()">Conectar y Cargar</button>
+      </div>
+      <div class="toolbar">
+        <button class="secondary" onclick="pullFromGist()">⬇️ Traer de la nube</button>
+        <button class="secondary" onclick="pushToGist()">⬆️ Guardar en la nube</button>
+        <button class="secondary" onclick="exportJSON()">📤 Exportar JSON</button>
+        <button class="secondary" onclick="document.getElementById('importFile').click()">📥 Importar JSON</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Progreso global -->
+  <section class="panel progress-wrap">
+    <div class="progress-info">
+      <span id="progressLabel">Progreso general: 0%</span>
+      <span id="progressCount">0 / 0 tareas completadas</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <!-- Añadir nueva tarea / unidad -->
+  <section class="panel">
+    <div class="add-form">
+      <select id="newModule">
+        <option value="ISO">ISO (Sistemas Op.)</option>
+        <option value="GBD">GBD (Bases Datos)</option>
+        <option value="PAR">PAR (Redes)</option>
+        <option value="FHW">FHW (Hardware)</option>
+        <option value="LMSGI">LMSGI (Marcas)</option>
+        <option value="DIG">DIG / IPE</option>
+      </select>
+      <input type="text" id="newTitle" placeholder="Ej: Tema 4 - Perfiles y permisos Linux + práctica" />
+      <input type="date" id="newDate" />
+      <button onclick="addTask()">+ Añadir</button>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <span class="chip active" data-filter="ALL" onclick="setFilter('ALL', this)">Todos</span>
+      <span class="chip" data-filter="PENDING" onclick="setFilter('PENDING', this)">Pendientes</span>
+      <span class="chip" data-filter="ISO" onclick="setFilter('ISO', this)">ISO</span>
+      <span class="chip" data-filter="GBD" onclick="setFilter('GBD', this)">GBD</span>
+      <span class="chip" data-filter="PAR" onclick="setFilter('PAR', this)">PAR</span>
+      <span class="chip" data-filter="FHW" onclick="setFilter('FHW', this)">FHW</span>
+      <span class="chip" data-filter="LMSGI" onclick="setFilter('LMSGI', this)">LMSGI</span>
+      <span class="chip" data-filter="DIG" onclick="setFilter('DIG', this)">DIG / IPE</span>
+    </div>
+  </section>
+
+  <!-- Tarjetas de módulos -->
+  <main class="modules-grid" id="modulesContainer"></main>
+
+  <script>
+    const GIST_FILENAME = "progreso-asir.json";
+    const DEFAULT_GIST_ID = "84136446ac27e76fba2cb6fe0e370746";
+
+    const MODULES = [
+      { id: "ISO", name: "ISO · Implantación de Sistemas Operativos" },
+      { id: "GBD", name: "GBD · Gestión de Bases de Datos" },
+      { id: "PAR", name: "PAR · Planificación y Adm. de Redes" },
+      { id: "FHW", name: "FHW · Fundamentos de Hardware" },
+      { id: "LMSGI", name: "LMSGI · Lenguajes de Marcas" },
+      { id: "DIG", name: "DIG / IPE · Digitalización y Empleabilidad" }
+    ];
+
+    const DEFAULT_TASKS = [
+      { id: "t1", module: "ISO", title: "Unidad 1-2: Instalación, particiones UEFI/GPT y GRUB", date: "", done: false },
+      { id: "t2", module: "ISO", title: "Unidad 3-4: Usuarios, grupos, permisos y perfiles (Windows/Linux)", date: "", done: false },
+      { id: "t3", module: "GBD", title: "Modelos de datos, Diseño E/R y Modelo Relacional", date: "", done: false },
+      { id: "t4", module: "GBD", title: "Consultas SQL (DDL y DML) y normalización", date: "", done: false },
+      { id: "t5", module: "PAR", title: "Direccionamiento IPv4/IPv6, subnetting y VLSM", date: "", done: false },
+      { id: "t6", module: "FHW", title: "Arquitectura de equipos, prevención y ensamblaje", date: "", done: false },
+      { id: "t7", module: "LMSGI", title: "HTML5, CSS3 y validación XML/XSD", date: "", done: false },
+      { id: "t8", module: "DIG", title: "Digitalización aplicada a los sectores productivos", date: "", done: false }
+    ];
+
+    let state = {
+      updatedAt: 0,
+      tasks: []
+    };
+    let currentFilter = "ALL";
+    let saveTimeout = null;
+
+    function setStatus(type, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      dot.className = "dot " + type;
+      label.textContent = text;
+    }
+
+    function toggleSyncPanel() {
+      const body = document.getElementById("syncBody");
+      const icon = document.getElementById("toggleIcon");
+      const hidden = body.style.display === "none";
+      body.style.display = hidden ? "block" : "none";
+      icon.textContent = hidden ? "▼" : "▶";
+    }
+
+    function loadLocal() {
+      const savedToken = localStorage.getItem("asir_gh_token") || "";
+      const savedGist = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
+      document.getElementById("ghToken").value = savedToken;
+      document.getElementById("ghGistId").value = savedGist;
+
+      const raw = localStorage.getItem("asir_study_state");
+      if (raw) {
+        try {
+          state = JSON.parse(raw);
+        } catch (e) {
+          state = { updatedAt: Date.now(), tasks: [...DEFAULT_TASKS] };
+        }
+      } else {
+        state = { updatedAt: Date.now(), tasks: [...DEFAULT_TASKS] };
+      }
+    }
+
+    function saveLocal() {
+      localStorage.setItem("asir_study_state", JSON.stringify(state));
+    }
+
+    function saveCredentialsAndPull() {
+      const token = document.getElementById("ghToken").value.trim();
+      const gistId = document.getElementById("ghGistId").value.trim();
+      if (!token || !gistId) {
+        alert("Introduce tanto el Token de GitHub como el Gist ID.");
+        return;
+      }
+      localStorage.setItem("asir_gh_token", token);
+      localStorage.setItem("asir_gh_gist", gistId);
+      pullFromGist();
+    }
+
+    async function pullFromGist() {
+      const token = localStorage.getItem("asir_gh_token");
+      const gistId = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
+      if (!token) {
+        setStatus("", "Modo local (pega tu token para sincronizar)");
+        return;
+      }
+
+      setStatus("busy", "Sincronizando...");
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json"
+          },
+          cache: "no-store"
+        });
+        if (!res.ok) throw new Error("Error HTTP " + res.status);
+
+        const data = await res.json();
+        const file = data.files && data.files[GIST_FILENAME];
+        if (file && file.content) {
+          const remote = JSON.parse(file.content);
+          if (remote && Array.isArray(remote.tasks)) {
+            state = remote;
+            saveLocal();
+            render();
+            setStatus("ok", "Sincronizado (" + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ")");
+          } else {
+            // El Gist estaba vacío ({}), subimos el estado inicial
+            await pushToGist();
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        setStatus("err", "Error de conexión con Gist");
+      }
+    }
+
+    async function pushToGist() {
+      const token = localStorage.getItem("asir_gh_token");
+      const gistId = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
+      if (!token) {
+        setStatus("", "Guardado en local (sin token)");
+        return;
+      }
+
+      setStatus("busy", "Guardando en nube...");
+      try {
+        const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+          method: "PATCH",
+          headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: {
+                content: JSON.stringify(state, null, 2)
+              }
+            }
+          })
+        });
+        if (!res.ok) throw new Error("Error HTTP " + res.status);
+        setStatus("ok", "Guardado (" + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + ")");
+      } catch (err) {
+        console.error(err);
+        setStatus("err", "Error al guardar en Gist");
+      }
+    }
+
+    function scheduleSync() {
+      state.updatedAt = Date.now();
+      saveLocal();
+      render();
+      clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(() => {
+        pushToGist();
+      }, 600);
+    }
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) {
+        t.done = !t.done;
+        scheduleSync();
+      }
+    }
+
+    function addTask() {
+      const module = document.getElementById("newModule").value;
+      const titleInput = document.getElementById("newTitle");
+      const dateInput = document.getElementById("newDate");
+      const title = titleInput.value.trim();
+      if (!title) return;
+
+      state.tasks.push({
+        id: "t_" + Date.now(),
+        module,
+        title,
+        date: dateInput.value || "",
+        done: false
+      });
+      titleInput.value = "";
+      dateInput.value = "";
+      scheduleSync();
+    }
+
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      scheduleSync();
+    }
+
+    function setFilter(filter, el) {
+      currentFilter = filter;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      render();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "progreso-asir-backup.json";
+      a.click();
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && Array.isArray(parsed.tasks)) {
+            state = parsed;
+            scheduleSync();
+          } else {
+            alert("El archivo JSON no tiene el formato esperado.");
+          }
+        } catch {
+          alert("Archivo JSON no válido.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function render() {
+      const total = state.tasks.length;
+      const completed = state.tasks.filter(t => t.done).length;
+      const pct = total ? Math.round((completed / total) * 100) : 0;
+
+      document.getElementById("progressLabel").textContent = `Progreso general: ${pct}%`;
+      document.getElementById("progressCount").textContent = `${completed} / ${total} tareas completadas`;
+      document.getElementById("progressFill").style.width = pct + "%";
+
+      const container = document.getElementById("modulesContainer");
+      container.innerHTML = "";
+
+      MODULES.forEach(mod => {
+        if (currentFilter !== "ALL" && currentFilter !== "PENDING" && currentFilter !== mod.id) {
+          return;
+        }
+        let modTasks = state.tasks.filter(t => t.module === mod.id);
+        const modDone = modTasks.filter(t => t.done).length;
+        const modTotal = modTasks.length;
+
+        if (currentFilter === "PENDING") {
+          modTasks = modTasks.filter(t => !t.done);
+        }
+
+        const card = document.createElement("div");
+        card.className = "module-card";
+
+        const itemsHtml = modTasks.length
+          ? modTasks.map(t => `
+              <li class="task-item ${t.done ? "done" : ""}">
+                <label class="task-left">
+                  <input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${t.id}')" />
+                  <div>
+                    <span class="task-text">${escapeHtml(t.title)}</span>
+                    ${t.date ? `<span class="task-date">📅 ${t.date}</span>` : ""}
+                  </div>
+                </label>
+                <button class="danger" onclick="deleteTask('${t.id}')" title="Eliminar">✕</button>
+              </li>
+            `).join("")
+          : `<li class="empty-msg">Sin tareas en esta vista</li>`;
+
+        card.innerHTML = `
+          <div class="module-title">
+            <h2>${mod.name}</h2>
+            <span class="module-count">${modDone}/${modTotal}</span>
+          </div>
+          <ul class="task-list">${itemsHtml}</ul>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[m]));
+    }
+
+    // Inicio
+    loadLocal();
+    render();
+    pullFromGist();
+  </script>
+</body>
+</html>
