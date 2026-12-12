@@ -3,754 +3,1531 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Planificador ASIR · Convocatoria Febrero 2027</title>
+  <title>Planificador ASIR · Febrero 2027</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #0b1222;
-      --border: #334155;
-      --text: #f8fafc;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --card: #19243d;
+      --card-inner: #0f172a;
+      --border: #293654;
+      --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
+      --accent-bg: rgba(56, 189, 248, 0.14);
       --ok: #22c55e;
-      --warn: #f59e0b;
-      --err: #ef4444;
-      --purple: #a855f7;
+      --ok-bg: rgba(34, 197, 94, 0.15);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger: #f87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --purple: #c084fc;
+      --purple-bg: rgba(192, 132, 252, 0.14);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding: 14px;
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 14px;
-      border-bottom: 1px solid var(--border);
-    }
-    h1 { font-size: 1.35rem; color: var(--accent); }
-    .subtitle { font-size: 0.84rem; color: var(--muted); }
-    .sync-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      background: var(--surface);
-      border: 1px solid var(--border);
-    }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
-    .dot.ok { background: var(--ok); }
-    .dot.busy { background: var(--warn); }
-    .dot.err { background: var(--err); }
-
-    .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-    .panel-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.92rem;
-    }
-    .sync-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr auto;
-      gap: 8px;
-      margin-top: 12px;
-    }
-    @media (max-width: 700px) { .sync-grid { grid-template-columns: 1fr; } }
-
-    input, select {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 11px;
-      font-size: 0.88rem;
-      width: 100%;
-    }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
-
-    button {
-      background: var(--accent-dark);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button:hover { opacity: 0.92; }
-    button.secondary { background: #334155; color: var(--text); }
-
-    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
       padding: 12px;
-    }
-    .stat-title { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .stat-val { font-size: 1.25rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
-    .bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent-dark), var(--ok)); width: 0%; transition: width 0.25s; }
-
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 9px 14px;
-      border-radius: 10px;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: var(--accent-dark);
-      color: #fff;
-      border-color: var(--accent);
+      max-width: 860px;
+      margin: 0 auto 48px;
     }
 
-    .controls-row {
+    /* Header & Sync */
+    .topbar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    .app-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .app-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+    .dot.ok { background: var(--ok); }
+    .dot.busy { background: var(--warn); }
+    .dot.err { background: var(--danger); }
+
+    /* Sync Panel */
+    .sync-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .sync-panel.open { display: block; }
+    .sync-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 640px) { .sync-row { grid-template-columns: 1fr; } }
+    input, select {
+      background: var(--card-inner);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 0.86rem;
+      width: 100%;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-ghost {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-sm {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      border-radius: 7px;
+    }
+    .btn-warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+    }
+    .sync-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    /* Progress & Navigation Tabs */
+    .summary-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .prog-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .prog-track {
+      height: 8px;
+      background: var(--card-inner);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #0284c7, #22c55e);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .tab {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      cursor: pointer;
+    }
+    .tab.active {
+      background: var(--accent-bg);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: var(--accent);
     }
     .madrid-box {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.85rem;
-    }
-    .madrid-box select { width: auto; }
-
-    .day-list { display: flex; flex-direction: column; gap: 10px; }
-    .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 11px;
-      padding: 12px 14px;
-    }
-    .day-card.special { border-left: 4px solid var(--warn); }
-    .day-card.exam { border-left: 4px solid var(--err); }
-    .day-card.trip { border-left: 4px solid var(--purple); opacity: 0.92; }
-    .day-top {
+      padding: 8px 10px;
+      margin-bottom: 12px;
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
       flex-wrap: wrap;
+    }
+    .madrid-box select { width: auto; padding: 5px 8px; font-size: 0.8rem; }
+
+    /* Day Card */
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      scroll-margin-top: 14px;
+    }
+    .day-card.is-today {
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    .day-card.all-done {
+      opacity: 0.72;
+    }
+    .day-header {
+      display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 8px;
-      padding-bottom: 6px;
-      border-bottom: 1px solid var(--border);
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
-    .day-date { font-weight: 700; color: var(--accent); font-size: 0.95rem; }
-    .badge {
-      font-size: 0.74rem;
-      padding: 2px 8px;
+    .day-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .today-tag {
+      background: var(--accent);
+      color: #0b1120;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
       border-radius: 999px;
-      background: var(--surface-2);
+      text-transform: uppercase;
+    }
+    .day-badges {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--card);
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .badge.warn { color: var(--warn); border-color: rgba(245,158,11,0.4); }
-    .badge.err { color: #fca5a5; border-color: rgba(239,68,68,0.5); }
-    .badge.purple { color: #d8b4fe; border-color: rgba(168,85,247,0.5); }
-
-    .blocks-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .badge.warn {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: rgba(251, 191, 36, 0.35);
     }
-    @media (max-width: 720px) { .blocks-grid { grid-template-columns: 1fr; } }
+    .badge.info {
+      background: var(--purple-bg);
+      color: var(--purple);
+      border-color: rgba(192, 132, 252, 0.35);
+    }
 
-    .block-item {
+    /* Block Sections */
+    .block-box {
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 9px;
+    }
+    .block-box:last-of-type { margin-bottom: 8px; }
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--warn);
+      text-transform: uppercase;
+    }
+    .block-sub {
+      color: var(--muted);
+      font-weight: 500;
+      text-transform: none;
+      letter-spacing: 0;
+    }
+
+    /* Individual Task Row */
+    .task-row {
       display: flex;
       align-items: flex-start;
-      gap: 9px;
-      background: var(--surface-2);
-      padding: 9px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      gap: 10px;
+      padding: 9px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid rgba(41, 54, 84, 0.8);
+      margin-bottom: 7px;
     }
-    .block-item input[type="checkbox"] {
-      width: 17px;
-      height: 17px;
+    .task-row:last-child { margin-bottom: 0; }
+    .task-row.done { opacity: 0.55; }
+    .task-check {
+      width: 21px;
+      height: 21px;
       margin-top: 2px;
       accent-color: var(--ok);
       cursor: pointer;
+      flex-shrink: 0;
     }
-    .block-item.done .block-desc { text-decoration: line-through; color: var(--muted); }
-    .block-label { font-size: 0.74rem; font-weight: 700; color: var(--warn); display: block; margin-bottom: 2px; }
-    .block-desc { font-size: 0.85rem; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--accent); background: var(--surface-2); }
-    td.center, th.center { text-align: center; }
-    td input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--ok); cursor: pointer; }
-
-    .two-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+    .task-body { flex: 1; min-width: 0; }
+    .task-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 4px;
+      align-items: center;
     }
-    @media (max-width: 780px) { .two-col { grid-template-columns: 1fr; } }
-    .exam-item {
-      background: var(--surface-2);
+    .mod-tag {
+      font-size: 0.69rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--accent-bg);
+      color: var(--accent);
+    }
+    .mod-tag.GBD { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+    .mod-tag.ISO { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .mod-tag.FH  { background: rgba(251, 146, 60, 0.16); color: #fb923c; }
+    .mod-tag.IPE { background: rgba(192, 132, 252, 0.16); color: #c084fc; }
+    .mod-tag.DIG { background: rgba(244, 114, 182, 0.16); color: #f472b6; }
+    .mod-tag.SOS { background: rgba(163, 230, 53, 0.16); color: #a3e635; }
+    .mod-tag.EXAM { background: var(--danger-bg); color: var(--danger); }
+
+    .method-tag {
+      font-size: 0.69rem;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--card);
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+    }
+    .dur-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--warn);
+    }
+    .moved-tag {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 5px;
+      background: var(--warn-bg);
+      color: var(--warn);
+    }
+    .task-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .task-row.done .task-title {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .task-guide {
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+    .task-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Postpone Drawer inside task */
+    .postpone-box {
+      margin-top: 8px;
+      padding: 8px;
+      background: var(--card-inner);
+      border: 1px solid var(--warn);
       border-radius: 8px;
-      padding: 10px 12px;
-      margin-bottom: 8px;
-      border-left: 3px solid var(--accent);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
     }
-    .exam-item h3 { font-size: 0.92rem; color: var(--text); }
-    .exam-item p { font-size: 0.82rem; color: var(--muted); margin-top: 3px; }
-    .hidden { display: none; }
+    .postpone-quick {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .postpone-custom {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 5px;
+    }
+    @media (max-width: 520px) { .postpone-custom { grid-template-columns: 1fr; } }
+
+    /* Add Task inline */
+    .day-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+    .add-inline {
+      margin-top: 8px;
+      padding: 9px;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: grid;
+      grid-template-columns: 90px 115px 1fr auto;
+      gap: 6px;
+    }
+    @media (max-width: 640px) { .add-inline { grid-template-columns: 1fr; } }
+
+    /* Matrix & Exams Views */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .section-card h3 {
+      font-size: 0.98rem;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .matrix-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .matrix-row:last-child { border-bottom: none; }
+    .matrix-checks {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .m-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.74rem;
+      background: var(--card-inner);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .m-pill input { width: 14px; height: 14px; accent-color: var(--ok); }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
 
-  <header>
+  <div class="topbar">
     <div>
-      <h1>Planificador ASIR · Convocatoria Febrero 2027</h1>
-      <div class="subtitle">Ciclo 1-2-7 · 14 Unidades · Cuenta atrás 2-3-5-7 · Sincronizado con GitHub Gist</div>
+      <div class="app-title">Planificador ASIR · Feb 2027</div>
+      <div class="app-sub">Repetición 1-2-7 · Tareas flexibles y posponibles</div>
     </div>
-    <div class="sync-badge">
+    <div class="sync-pill" onclick="toggleSyncPanel()">
       <span class="dot" id="syncDot"></span>
-      <span id="syncText">Modo local</span>
+      <span id="syncText">Nube Gist</span>
+      <span>⚙️</span>
     </div>
-  </header>
+  </div>
 
-  <!-- Panel GitHub Gist -->
-  <section class="panel">
-    <div class="panel-header" onclick="toggleSyncPanel()">
-      <span>☁️ Sincronización en la nube (GitHub Gist)</span>
-      <span id="toggleIcon">▼</span>
+  <!-- Sync & Settings Panel -->
+  <div class="sync-panel" id="syncPanel">
+    <div class="sync-row">
+      <input type="password" id="ghToken" placeholder="GitHub Token (ghp_...)" />
+      <input type="text" id="ghGistId" value="84136446ac27e76fba2cb6fe0e370746" placeholder="Gist ID" />
+      <button class="btn" onclick="saveCredentialsAndPull()">Conectar</button>
     </div>
-    <div id="syncBody">
-      <div class="sync-grid">
-        <input type="password" id="ghToken" placeholder="Pega aquí tu Token de GitHub (ghp_...)" />
-        <input type="text" id="ghGistId" value="84136446ac27e76fba2cb6fe0e370746" placeholder="Gist ID" />
-        <button onclick="saveCredentialsAndPull()">Conectar y Sincronizar</button>
+    <div class="sync-actions">
+      <button class="btn btn-ghost btn-sm" onclick="pullFromGist()">⬇️ Cargar nube</button>
+      <button class="btn btn-ghost btn-sm" onclick="pushToGist()">⬆️ Guardar nube</button>
+      <button class="btn btn-ghost btn-sm" onclick="exportJSON()">📤 Exportar JSON</button>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('importFile').click()">📥 Importar JSON</button>
+      <button class="btn btn-danger btn-sm" onclick="resetPlan()">↺ Restaurar plan base</button>
+      <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)" />
+    </div>
+  </div>
+
+  <!-- Global Progress -->
+  <div class="summary-bar">
+    <div class="prog-top">
+      <span id="progLabel">Progreso total: 0%</span>
+      <span id="progCount">0 / 0 tareas</span>
+    </div>
+    <div class="prog-track">
+      <div class="prog-fill" id="progFill"></div>
+    </div>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('daily', this)">📅 Plan Diario</div>
+    <div class="tab" onclick="switchTab('matrix', this)">📊 Matriz 1-2-7</div>
+    <div class="tab" onclick="switchTab('exams', this)">🎯 Exámenes y Entregas</div>
+  </div>
+
+  <!-- TAB 1: DAILY SCHEDULE -->
+  <div id="view-daily">
+    <div class="madrid-box">
+      <span>✈️ <strong>Finde viaje a Madrid (enero):</strong></span>
+      <select id="madridSelect" onchange="changeMadridWeekend(this.value)">
+        <option value="2027-01-22">22 – 24 ene (Semana 6)</option>
+        <option value="2027-01-15">15 – 17 ene (Semana 5)</option>
+        <option value="2027-01-08">8 – 10 ene (Semana 4)</option>
+        <option value="none">Sin viaje en enero</option>
+      </select>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-sm" onclick="scrollToToday()">📍 Ir a Hoy</button>
+      <span class="chip active" data-f="ALL" onclick="setFilter('ALL', this)">Todos los días</span>
+      <span class="chip" data-f="PENDING" onclick="setFilter('PENDING', this)">Con pendientes</span>
+      <span class="chip" data-f="GBD" onclick="setFilter('GBD', this)">GBD</span>
+      <span class="chip" data-f="ISO" onclick="setFilter('ISO', this)">ISO</span>
+      <span class="chip" data-f="FH" onclick="setFilter('FH', this)">FH</span>
+      <span class="chip" data-f="IPE" onclick="setFilter('IPE', this)">IPE</span>
+      <span class="chip" data-f="DIG" onclick="setFilter('DIG', this)">DIG/SOS</span>
+    </div>
+
+    <div id="daysContainer"></div>
+  </div>
+
+  <!-- TAB 2: MATRIX 1-2-7 -->
+  <div id="view-matrix" class="hidden">
+    <div class="section-card">
+      <h3>Control de vueltas por unidad (Ciclo 1-2-7)</h3>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
+        Marca cada fase conforme vayas completando las vueltas de las 14 unidades que entran en febrero.
+      </p>
+      <div id="matrixContainer"></div>
+    </div>
+  </div>
+
+  <!-- TAB 3: EXAMS & DEADLINES -->
+  <div id="view-exams" class="hidden">
+    <div class="section-card">
+      <h3>📅 Calendario de Exámenes Presenciales (1 – 3 Feb 2027)</h3>
+      <div class="matrix-row">
+        <div><strong>Lunes 1 feb · 08:30–11:00</strong><br><span style="font-size:0.82rem;color:var(--accent)">ISO (UT01 a UT05)</span> · Comandos Linux/Windows, permisos, arranque y supuestos.</div>
       </div>
-      <div class="toolbar">
-        <button class="secondary" onclick="pullFromGist()">⬇️ Traer de Gist</button>
-        <button class="secondary" onclick="pushToGist()">⬆️ Subir a Gist</button>
-        <button class="secondary" onclick="exportJSON()">📤 Exportar JSON</button>
-        <button class="secondary" onclick="document.getElementById('importFile').click()">📥 Importar JSON</button>
-        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)" />
+      <div class="matrix-row">
+        <div><strong>Martes 2 feb · 15:30–16:30</strong><br><span style="font-size:0.82rem;color:#f472b6">Digitalización (UD01)</span> · Test rápido (10 preguntas).</div>
       </div>
-    </div>
-  </section>
-
-  <!-- Indicadores globales -->
-  <section class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-title">Bloques Diarios (55 días)</div>
-      <div class="stat-val" id="statDays">0%</div>
-      <div class="bar"><div class="bar-fill" id="barDays"></div></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-title">Matriz 1-2-7 (14 Unidades)</div>
-      <div class="stat-val" id="statUnits">0%</div>
-      <div class="bar"><div class="bar-fill" id="barUnits"></div></div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-title">Tareas Límite Plataforma</div>
-      <div class="stat-val" id="statTasks">0 / 10</div>
-      <div class="bar"><div class="bar-fill" id="barTasks"></div></div>
-    </div>
-  </section>
-
-  <!-- Pestañas principales -->
-  <nav class="tabs">
-    <button class="tab-btn active" onclick="switchTab('daily', this)">📅 Seguimiento Diario (11 dic – 3 feb)</button>
-    <button class="tab-btn" onclick="switchTab('matrix', this)">🧩 Matriz 1-2-7 (14 Unidades)</button>
-    <button class="tab-btn" onclick="switchTab('exams', this)">🎯 Exámenes y Tareas Límite</button>
-  </nav>
-
-  <!-- VISTA 1: SEGUIMIENTO DIARIO -->
-  <section id="view-daily">
-    <div class="panel controls-row">
-      <div class="madrid-box">
-        <label for="madridSelect"><strong>✈️ Finde viaje a Madrid (enero):</strong></label>
-        <select id="madridSelect" onchange="changeMadridWeekend(this.value)">
-          <option value="22-24">22 – 24 enero (por defecto)</option>
-          <option value="15-17">15 – 17 enero</option>
-          <option value="8-10">8 – 10 enero</option>
-          <option value="29-31">29 – 31 enero</option>
-        </select>
+      <div class="matrix-row">
+        <div><strong>Martes 2 feb · 17:00–18:00</strong><br><span style="font-size:0.82rem;color:#a3e635">Sostenibilidad (UD01)</span> · Test rápido (10 preguntas).</div>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button class="secondary" onclick="toggleHideDone()">Ocultar/Mostrar completados</button>
+      <div class="matrix-row">
+        <div><strong>Martes 2 feb · 18:30–20:30</strong><br><span style="font-size:0.82rem;color:#fb923c">Fundamentos de Hardware (UD01 y UD05)</span> · Von Neumann, CPU, buses, BIOS/POST y PRL.</div>
       </div>
-    </div>
-    <div class="day-list" id="daysContainer"></div>
-  </section>
-
-  <!-- VISTA 2: MATRIZ 1-2-7 -->
-  <section id="view-matrix" class="panel hidden">
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Módulo</th>
-            <th>Unidad Didáctica</th>
-            <th class="center">Día 0<br><small>Lectura+Esq</small></th>
-            <th class="center">Repaso +1<br><small>Blurting</small></th>
-            <th class="center">Repaso +3<br><small>+ Mini-Test</small></th>
-            <th class="center">Repaso +7<br><small>Feynman</small></th>
-            <th class="center">Simulacro<br><small>En papel</small></th>
-          </tr>
-        </thead>
-        <tbody id="matrixBody"></tbody>
-      </table>
-    </div>
-  </section>
-
-  <!-- VISTA 3: EXÁMENES Y TAREAS -->
-  <section id="view-exams" class="hidden">
-    <div class="two-col">
-      <div class="panel">
-        <h2 style="font-size:1.05rem; color:var(--accent); margin-bottom:10px;">📝 Pruebas Presenciales (Febrero 2027)</h2>
-        <div class="exam-item">
-          <h3>Lunes 1 feb · 08:30 – 11:00 → ISO</h3>
-          <p>UT01 a UT05. Comandos Linux/Windows, arranque UEFI/GRUB, usuarios, permisos, fstab y servicios.</p>
-        </div>
-        <div class="exam-item">
-          <h3>Martes 2 feb · 15:30 – 16:30 → Digitalización (DIG)</h3>
-          <p>Solo UD01 (Sectores productivos, IT/OT y THD). Prueba corta; sal sin darle vueltas.</p>
-        </div>
-        <div class="exam-item">
-          <h3>Martes 2 feb · 17:00 – 18:00 → Sostenibilidad (SOS)</h3>
-          <p>Solo UD01 (Desarrollo sostenible, ODS, criterios ASG/ESG y stakeholders).</p>
-        </div>
-        <div class="exam-item">
-          <h3>Martes 2 feb · 18:30 – 20:30 → Fundamentos de Hardware (FH)</h3>
-          <p>UD01 (Von Neumann, registros CPU, buses, POST) + UD05 (PRL taller, ESD, RAEE, ACPI).</p>
-        </div>
-        <div class="exam-item">
-          <h3>Miércoles 3 feb · 08:30 – 11:00 → Bases de Datos (GBD)</h3>
-          <p>UD01 (Ficheros/ANSI-SPARC) + UD02 (Diagrama E/R, paso a tablas, 1FN–3FN) + UD03 (SQL DDL en papel).</p>
-        </div>
-        <div class="exam-item">
-          <h3>Miércoles 3 feb · 15:30 – 17:00 → IPE I</h3>
-          <p>UD01 (PRL, riesgos, EPI, emergencias) + UD02 (Contratos, nóminas, despidos y Seg. Social).</p>
-        </div>
+      <div class="matrix-row">
+        <div><strong>Miércoles 3 feb · 08:30–11:00</strong><br><span style="font-size:0.82rem;color:#34d399">Gestión de Bases de Datos (UD01 a UD03)</span> · E/R, paso a tablas, normalización y DDL SQL.</div>
       </div>
-
-      <div class="panel">
-        <h2 style="font-size:1.05rem; color:var(--warn); margin-bottom:10px;">⚠️ Checklist Tareas Límite en Plataforma</h2>
-        <div id="tasksContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+      <div class="matrix-row">
+        <div><strong>Miércoles 3 feb · 15:30–17:00</strong><br><span style="font-size:0.82rem;color:#c084fc">IPE I (UD01 y UD02)</span> · PRL, contratos, jornada, nóminas y Seguridad Social.</div>
       </div>
     </div>
-  </section>
 
-  <script>
-    const GIST_FILENAME = "progreso-asir.json";
-    const DEFAULT_GIST_ID = "84136446ac27e76fba2cb6fe0e370746";
-    const STORAGE_KEY = "asir_planificador_feb2027_v1";
+    <div class="section-card">
+      <h3>⚠️ Entregas Obligatorias en Plataforma</h3>
+      <div id="deadlinesContainer"></div>
+    </div>
+  </div>
 
-    const UNITS = [
-      { id: "iso1", mod: "ISO", title: "UT01 · Introducción e instalación (UEFI/GPT, GRUB, licencias)" },
-      { id: "iso2", mod: "ISO", title: "UT02 · Aplicaciones libres/propietarias (apt/rpm, compilación)" },
-      { id: "iso3", mod: "ISO", title: "UT03 · Administración de software base I (usuarios, perfiles)" },
-      { id: "iso4", mod: "ISO", title: "UT04 · Administración de software base II (registro, cron, systemd)" },
-      { id: "iso5", mod: "ISO", title: "UT05 · Administración de la información (ext4/NTFS, fstab, ACL)" },
-      { id: "gbd1", mod: "GBD", title: "UD01 · Sistemas de almacenamiento (ficheros, ANSI-SPARC, modelos)" },
-      { id: "gbd2", mod: "GBD", title: "UD02 · Diseño lógico (E/R, paso a tablas, normalización 1FN-3FN)" },
-      { id: "gbd3", mod: "GBD", title: "UD03 · Diseño físico (SQL DDL, claves, ON DELETE, índices)" },
-      { id: "fh1",  mod: "FH",  title: "UD01 · Arquitectura de ordenadores (Von Neumann, CPU, POST)" },
-      { id: "fh5",  mod: "FH",  title: "UD05 · PRL y protección ambiental (RD 486/97, ESD, RAEE, ACPI)" },
-      { id: "ipe1", mod: "IPE I", title: "UD01 · Prevención de Riesgos Laborales (factores, EPI, autoprotección)" },
-      { id: "ipe2", mod: "IPE I", title: "UD02 · Derecho laboral y Seguridad Social (contratos, nóminas, despido)" },
-      { id: "dig1", mod: "DIG", title: "UD01 · Digitalización en sectores productivos (IT/OT, THD)" },
-      { id: "sos1", mod: "SOS", title: "UD01 · Sostenibilidad en el sistema productivo (ODS, ASG/ESG)" }
-    ];
+<script>
+const GIST_FILENAME = "progreso-asir.json";
+const DEFAULT_GIST_ID = "84136446ac27e76fba2cb6fe0e370746";
 
-    const DEADLINE_TASKS = [
-      { id: "dl1", date: "14 dic 2026", title: "DIG UD01 · Tarea obligatoria (Maderas del Sur S.L.)" },
-      { id: "dl2", date: "14 dic 2026", title: "SOS UD01 · Tarea obligatoria" },
-      { id: "dl3", date: "14 dic 2026", title: "GBD UD01 · Tarea obligatoria" },
-      { id: "dl4", date: "14 dic 2026", title: "GBD UD02 · Tarea obligatoria" },
-      { id: "dl5", date: "16 dic 2026", title: "IPE UD01 · Tarea obligatoria" },
-      { id: "dl6", date: "18 ene 2027", title: "GBD UD03 · Tarea obligatoria (Diseño físico SQL)" },
-      { id: "dl7", date: "20 ene 2027", title: "IPE UD02 · Tarea obligatoria (Nóminas y contratos)" },
-      { id: "dl8", date: "26 ene 2027", title: "ISO UT04 · Tarea obligatoria" },
-      { id: "dl9", date: "26 ene 2027", title: "ISO UT05 · Tarea obligatoria" },
-      { id: "dl10", date: "Antes feb", title: "Revisión global de calificaciones y entregas en plataforma" }
-    ];
+const UNITS = [
+  { id: "iso1", mod: "ISO", name: "UT01 · Introducción SO e instalación" },
+  { id: "iso2", mod: "ISO", name: "UT02 · Aplicaciones libres y propietarias" },
+  { id: "iso3", mod: "ISO", name: "UT03 · Administración software base I" },
+  { id: "iso4", mod: "ISO", name: "UT04 · Administración software base II" },
+  { id: "iso5", mod: "ISO", name: "UT05 · Administración de la información" },
+  { id: "gbd1", mod: "GBD", name: "UD01 · Sistemas almacenamiento información" },
+  { id: "gbd2", mod: "GBD", name: "UD02 · Diseño lógico (E/R y Relacional)" },
+  { id: "gbd3", mod: "GBD", name: "UD03 · Diseño físico (SQL DDL y vistas)" },
+  { id: "fh1",  mod: "FH",  name: "UD01 · Arquitectura ordenadores y equipos" },
+  { id: "fh5",  mod: "FH",  name: "UD05 · PRL y protección ambiental" },
+  { id: "ipe1", mod: "IPE", name: "UD01 · Prevención de Riesgos Laborales" },
+  { id: "ipe2", mod: "IPE", name: "UD02 · Derecho laboral y Seguridad Social" },
+  { id: "dig1", mod: "DIG", name: "UD01 · Digitalización sectores productivos" },
+  { id: "sos1", mod: "SOS", name: "UD01 · Sostenibilidad en sistema productivo" }
+];
 
-    const DAYS = [
-      { id: "d01", date: "Vie 11 dic", tag: "Arranque", micro: "Organizar carpeta de esquemas y revisar estado FH UD05", main: "2h · ISO UT01: Lectura + esquema (núcleos, UEFI/GPT, GRUB)" },
-      { id: "d02", date: "Sáb 12 dic", tag: "Finde", micro: "Repaso +1 FH UD05 y +1 ISO UT01 (blurting)", main: "2h · GBD UD01 + DIG UD01 (cerrar tareas del lunes 14)" },
-      { id: "d03", date: "Dom 13 dic", tag: "Finde · ⚠️ Tareas", micro: "Repaso +1 GBD UD01 y DIG UD01 + mini-test FH UD05", main: "2h · FH UD01 Parte 1 (Von Neumann, registros CPU, buses) + subir tareas 14 dic" },
-      { id: "d04", date: "Lun 14 dic", tag: "⚠️ Límite DIG/SOS/GBD", micro: "Repaso +3 ISO UT01 / +1 FH UD01", main: "2h · FH UD01 Parte 2 (Placa base, chipset, caché, pitidos POST)" },
-      { id: "d05", date: "Mar 15 dic", tag: "Gym (1h tarde)", micro: "Repaso +3 GBD UD01 y DIG UD01", main: "1h · SOS UD01 (ODS, criterios ASG/ESG, stakeholders)" },
-      { id: "d06", date: "Mié 16 dic", tag: "⚠️ Límite IPE UD01", micro: "Repaso +1 SOS UD01 / +3 FH UD01", main: "2h · ISO UT02 (Paquetes apt/rpm, compilación, drivers) + subir IPE UD01" },
-      { id: "d07", date: "Jue 17 dic", tag: "Gym (1h tarde)", micro: "Repaso +1 ISO UT02 / +7 FH UD05", main: "1h · IPE UD01 Parte 1 (Conceptos PRL y factores de riesgo)" },
-      { id: "d08", date: "Vie 18 dic", tag: "Cita 16-17h", micro: "Repaso +7 ISO UT01 / +1 IPE UD01", main: "1.5h · GBD UD02 Parte 1 (Diagramas Entidad-Relación)" },
-      { id: "d09", date: "Sáb 19 dic", tag: "Finde", micro: "Repaso +7 GBD UD01 y DIG UD01", main: "2h · IPE UD01 Parte 2 (EPI, emergencias) + ISO UT03 (usuarios)" },
-      { id: "d10", date: "Dom 20 dic", tag: "Finde", micro: "Repaso +3 ISO UT02 / +1 GBD UD02 y ISO UT03", main: "2h · GBD UD02 Parte 2 (Paso a tablas y normalización 1FN–3FN)" },
-      { id: "d11", date: "Lun 21 dic", tag: "Pre-Navidad", micro: "Repaso +7 FH UD01 / +3 IPE UD01", main: "2h · ISO UT04 (Usuarios/grupos Windows, UAC, registro, cron)" },
-      { id: "d12", date: "Mar 22 dic", tag: "Gym (1h tarde)", micro: "Repaso +7 SOS UD01 / +1 ISO UT04", main: "1h · IPE UD02 Parte 1 (Fuentes derecho, modalidades de contrato)" },
-      { id: "d13", date: "Mié 23 dic", tag: "Pre-Viaje", micro: "Repaso +3 GBD UD02 / +1 IPE UD02", main: "2h · ISO UT05 (Sistemas archivos, fstab, chmod/chown, ACL)" },
-      { id: "d14", date: "Jue 24 dic", tag: "🎄 Viaje Nochebuena", type: "special", micro: "Estudio portátil (15 min): Flashcards ISO UT01–UT05 en móvil", main: "Estudio portátil (20 min): Mini-test rápido DIG UD01 y SOS UD01" },
-      { id: "d15", date: "Vie 25 dic", tag: "🎄 Navidad (Viaje)", type: "special", micro: "Estudio portátil (15 min): Repaso mental esquema registros CPU y POST", main: "Estudio portátil (20 min): Flashcards plazos y contratos IPE I" },
-      { id: "d16", date: "Sáb 26 dic", tag: "🎄 Vuelta Nochebuena", type: "special", micro: "Estudio portátil (15 min): Repaso reglas paso a tablas E/R", main: "Estudio portátil (25 min): Test mezcla FH UD05 + ISO UT04" },
-      { id: "d17", date: "Dom 27 dic", tag: "Finde", micro: "Repaso +3 ISO UT05 / +7 ISO UT03", main: "2h · GBD UD03 Parte 1 (SQL DDL: CREATE/ALTER TABLE, claves)" },
-      { id: "d18", date: "Lun 28 dic", tag: "Empujón dic", micro: "Repaso +1 GBD UD03 / +7 ISO UT04", main: "2h · IPE UD02 Parte 2 (Cálculo de nóminas, despidos, Seg. Social)" },
-      { id: "d19", date: "Mar 29 dic", tag: "Gym (1h tarde)", micro: "Repaso +1 IPE UD02 (P2) / +7 GBD UD02", main: "1h · GBD UD03 Parte 2 (ON DELETE/UPDATE, índices, InnoDB/MyISAM)" },
-      { id: "d20", date: "Mié 30 dic", tag: "Cierre dic", micro: "Repaso +3 GBD UD03 / +7 ISO UT05", main: "2h · Test global de diciembre (batería mezclada de las 14 unidades)" },
-      { id: "d21", date: "Jue 31 dic", tag: "Nochevieja (1h)", micro: "Repaso +3 IPE UD02 (P2)", main: "1h · Técnica Feynman en papel de los 3 temas con más fallos" },
-      { id: "d22", date: "Vie 1 ene", tag: "Año Nuevo", micro: "Descanso mañana", main: "45 min · Lectura suave de esquemas visuales (sin presión)" },
-      { id: "d23", date: "Sáb 2 ene", tag: "Finde práctico", micro: "Flashcards comandos Linux (useradd, chmod, systemctl)", main: "2h · Taller GBD en papel: 2 ejercicios completos E/R → Tablas → SQL" },
-      { id: "d24", date: "Dom 3 ene", tag: "Finde práctico", micro: "Flashcards licencias software y jerarquía memoria", main: "2h · Taller ISO en papel: batería escrita de comandos Linux/Windows" },
-      { id: "d25", date: "Lun 4 ene", tag: "Pre-Reyes", micro: "Repaso +7 GBD UD03", main: "2h · Supuesto práctico IPE I (riesgos PRL + contrato + devengado nómina)" },
-      { id: "d26", date: "Mar 5 ene", tag: "👑 Viaje Reyes", type: "trip", micro: "Bloqueado por viaje de Reyes (descanso)", main: "Bloqueado por viaje de Reyes (descanso)" },
-      { id: "d27", date: "Mié 6 ene", tag: "👑 Día de Reyes", type: "trip", micro: "Bloqueado por viaje de Reyes (descanso)", main: "Bloqueado por viaje de Reyes (descanso)" },
-      { id: "d28", date: "Jue 7 ene", tag: "Gym (1h tarde)", micro: "Reactivación: Flashcards pitidos POST y registros CPU", main: "1h · Repaso profundo FH UD01 (arquitectura y ciclos instrucción)" },
-      { id: "d29", date: "Vie 8 ene", tag: "Simulacro FH", madridKey: "8-10", micro: "Repaso normas taller RD 486/1997 y gestión RAEE", main: "2h · Simulacro cronometrado en papel: Fundamentos de Hardware" },
-      { id: "d30", date: "Sáb 9 ene", tag: "Finde", madridKey: "8-10", micro: "Corregir errores simulacro FH", main: "2h · Repaso integral ISO UT01–UT03 + comandos de paquetes" },
-      { id: "d31", date: "Dom 10 ene", tag: "Finde", madridKey: "8-10", micro: "Test rápido GBD UD01 (ANSI-SPARC y ficheros)", main: "2h · Ejercicio completo GBD (normalización hasta 3FN + DDL)" },
-      { id: "d32", date: "Lun 11 ene", tag: "Semana Simulacros", micro: "Repaso reglas integridad referencial SQL", main: "2h · Simulacro cronometrado en papel: Bases de Datos (UD01–UD03)" },
-      { id: "d33", date: "Mar 12 ene", tag: "Gym (1h tarde)", micro: "Corregir errores simulacro GBD", main: "1h · Repaso ISO UT04 y UT05 (permisos octales, ACL y fstab)" },
-      { id: "d34", date: "Mié 13 ene", tag: "Simulacro ISO", micro: "Flashcards rutas /etc/passwd, /etc/shadow, /etc/fstab", main: "2h · Simulacro cronometrado en papel: ISO completo (UT01–UT05)" },
-      { id: "d35", date: "Jue 14 ene", tag: "Gym (1h tarde)", micro: "Corregir errores simulacro ISO", main: "1h · Avanzar tarea obligatoria GBD UD03 (vence lunes 18)" },
-      { id: "d36", date: "Vie 15 ene", tag: "Cita 16-17h", madridKey: "15-17", micro: "Test rápido DIG UD01 + SOS UD01", main: "1.5h · Cerrar y revisar tarea GBD UD03" },
-      { id: "d37", date: "Sáb 16 ene", tag: "Finde", madridKey: "15-17", micro: "Repaso fórmulas nómina y bases cotización IPE", main: "2h · Avanzar tarea obligatoria IPE UD02 (vence miércoles 20)" },
-      { id: "d38", date: "Dom 17 ene", tag: "Finde · ⚠️ Tarea", madridKey: "15-17", micro: "Subir tarea GBD UD03 antes del lunes", main: "2h · Simulacro cronometrado IPE I (UD01 + UD02)" },
-      { id: "d39", date: "Lun 18 ene", tag: "⚠️ Límite GBD UD03", micro: "Flashcards tipos de despido y finiquito", main: "2h · Finalizar tarea IPE UD02 + repaso ISO UT04" },
-      { id: "d40", date: "Mar 19 ene", tag: "Gym (1h tarde)", micro: "Subir tarea IPE UD02 (vence mañana)", main: "1h · Batería tests cronometrados DIG UD01 y SOS UD01" },
-      { id: "d41", date: "Mié 20 ene", tag: "⚠️ Límite IPE UD02", micro: "Repaso comandos systemctl, cron y registro Windows", main: "2h · Realizar tarea obligatoria ISO UT04 (vence 26 ene)" },
-      { id: "d42", date: "Jue 21 ene", tag: "Gym (1h tarde)", micro: "Repaso permisos especiales SUID/SGID/Sticky y ACL", main: "1h · Realizar tarea obligatoria ISO UT05 (vence 26 ene)" },
-      { id: "d43", date: "Vie 22 ene", tag: "Finde", madridKey: "22-24", micro: "Repaso ligero flashcards ISO", main: "2h · Repaso práctico ISO UT01–UT05 + subir tareas ISO" },
-      { id: "d44", date: "Sáb 23 ene", tag: "Finde", madridKey: "22-24", micro: "Mini-test Hardware UD01 y UD05", main: "2h · Ejercicio práctico GBD (E/R + paso a tablas en papel)" },
-      { id: "d45", date: "Dom 24 ene", tag: "Finde", madridKey: "22-24", micro: "Mini-test IPE I (PRL + Laboral)", main: "2h · Repaso general esquemas los 6 módulos" },
-      { id: "d46", date: "Lun 25 ene", tag: "⏳ -7 días ISO", type: "special", micro: "Flashcards errores frecuentes ISO", main: "2h · Repaso -7 días ISO (UT01–UT05) + test general" },
-      { id: "d47", date: "Mar 26 ene", tag: "⏳ -7d DIG/SOS/FH · ⚠️ ISO", type: "special", micro: "Confirmar entrega tareas ISO UT04–05", main: "1h · Repaso -7 días DIG UD01, SOS UD01 y FH (UD01 + UD05)" },
-      { id: "d48", date: "Mié 27 ene", tag: "⏳ -7d GBD/IPE", type: "special", micro: "Flashcards restricciones SQL y tipos de datos", main: "2h · Repaso -7 días GBD (UD01–UD03) e IPE I (UD01–UD02)" },
-      { id: "d49", date: "Jue 28 ene", tag: "⏳ -4d ISO (Gym)", type: "special", micro: "Repaso rápido ODS y criterios ASG", main: "1h · Repaso -4 días ISO (solo errores de tests y comandos)" },
-      { id: "d50", date: "Vie 29 ene", tag: "⏳ -4d FH/GBD", madridKey: "29-31", micro: "Flashcards THD (IoT, Big Data, RPA, Blockchain)", main: "2h · Repaso -4 días Hardware (CPU/POST/RAEE) + GBD (E/R y DDL)" },
-      { id: "d51", date: "Sáb 30 ene", tag: "⏳ -2d ISO", madridKey: "29-31", micro: "30 min flashcards DIG / SOS / IPE", main: "2h · Repaso -2 días ISO (Técnica Feynman con índice de 5 temas)" },
-      { id: "d52", date: "Dom 31 ene", tag: "🎯 Víspera ISO", type: "special", micro: "Preparar DNI, bolígrafos y mochila examen", main: "90 min mañana · Repaso ligero esquemas ISO (tarde libre descanso)" },
-      { id: "d53", date: "Lun 1 feb", tag: "🔥 EXAMEN ISO (08:30)", type: "exam", micro: "08:30–11:00 Examen ISO · Comer y descansar hasta 16:30", main: "16:30–19:30 · Repaso final FH (UD01+UD05) + 20m flashcards DIG/SOS" },
-      { id: "d54", date: "Mar 2 feb", tag: "🔥 MARATÓN DIG/SOS/FH", type: "exam", micro: "Mañana libre · 15:30 DIG · 17:00 SOS · 18:30 FH", main: "21:15–22:00 (noche) · Solo esquemas visuales paso a tablas y SQL GBD" },
-      { id: "d55", date: "Mié 3 feb", tag: "🔥 EXÁMENES GBD + IPE", type: "exam", micro: "08:30–11:00 Examen GBD · Comer tranquilo", main: "12:30–14:30 · Último repaso leyes/nóminas antes de IPE I (15:30)" }
-    ];
+const DEADLINES = [
+  { id: "d1", title: "DIG UD01 · Caso práctico digitalización", due: "Lunes 14 dic 2026" },
+  { id: "d2", title: "SOS UD01 · Plan de sostenibilidad", due: "Lunes 14 dic 2026" },
+  { id: "d3", title: "GBD UD01–02 · Almacenamiento y diseño E/R", due: "Lunes 14 dic 2026" },
+  { id: "d4", title: "IPE UD01 · Prevención de riesgos", due: "Miércoles 16 dic 2026" },
+  { id: "d5", title: "GBD UD03 · Diseño físico SQL", due: "Lunes 18 ene 2027" },
+  { id: "d6", title: "IPE UD02 · Derecho laboral y nóminas", due: "Miércoles 20 ene 2027" },
+  { id: "d7", title: "ISO UT04 y UT05 · Usuarios y archivos", due: "Martes 26 ene 2027" }
+];
 
-    let state = {
-      updatedAt: 0,
-      madridWeekend: "22-24",
-      hideDone: false,
-      days: {},
-      matrix: {},
-      tasks: {}
-    };
-    let saveTimer = null;
+// Helper to build structured tasks
+function t(id, block, mod, method, dur, title, guide, done = false) {
+  return { id, block, mod, method, dur, title, guide, done, movedFrom: null };
+}
 
-    function setStatus(type, msg) {
-      document.getElementById("syncDot").className = "dot " + type;
-      document.getElementById("syncText").textContent = msg;
+function buildInitialDays() {
+  return [
+    {
+      date: "2026-12-11", label: "Vie 11 dic", badges: ["Inicio plan"],
+      tasks: [
+        t("k1", "micro", "FH", "📝 Esquema rápido", "20m", "Esquema 1 carilla de FH UD05", "RD 486/1997, riesgo eléctrico/ESD, estados ACPI y residuos RAEE.", true),
+        t("k2", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT01: Lectura + esquema (núcleos, UEFI/GPT, GRUB)", "Subrayar PDF resumen y anotar comandos clave de arranque.", true)
+      ]
+    },
+    {
+      date: "2026-12-12", label: "Sáb 12 dic", badges: ["Finde"],
+      tasks: [
+        t("k3", "micro", "FH", "🧠 +1 Blurting", "10m", "Repaso +1 FH UD05 sin mirar", "Folio en blanco 5 min + comprobar fallos en el PDF."),
+        t("k4", "micro", "ISO", "🧠 +1 Blurting", "15m", "Repaso +1 ISO UT01 + flashcards", "Explicar arranque BIOS/UEFI y hacer tanda de tarjetas."),
+        t("k5", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD01: Sistemas de almacenamiento y modelos", "Leer con calma el resumen PDF (ficheros, ANSI-SPARC, NoSQL) y dibujar esquema en sucio.")
+      ]
+    },
+    {
+      date: "2026-12-13", label: "Dom 13 dic", badges: ["Finde", "⚠️ Tareas lunes"],
+      tasks: [
+        t("k6", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repaso +1 GBD UD01 sin mirar", "Volcar en folio tipos de organización de ficheros y niveles ANSI-SPARC."),
+        t("k7", "micro", "FH", "📝 Mini-test", "10m", "Mini-test rápido de FH UD05", "10 preguntas de comprobación sobre PRL y RAEE."),
+        t("k8", "tarde", "DIG", "📖 Día 0 · Leer PDF", "30m", "DIG UD01: Entornos IT/OT y THD", "Lectura del resumen PDF (IoT, Big Data, Cloud, RPA, Blockchain)."),
+        t("k9", "tarde", "FH", "📖 Día 0 · Leer PDF", "1h 30m", "FH UD01 (Parte 1): Von Neumann, CPU y buses", "Leer apartados 1 a 4 del PDF resumen y esquematizar registros.")
+      ]
+    },
+    {
+      date: "2026-12-14", label: "Lun 14 dic", badges: ["⚠️ Límite tareas"],
+      tasks: [
+        t("k10", "micro", "ISO", "📝 +3 Repaso", "12m", "Repaso +3 ISO UT01 + test rápido", "Revisar fallos del sábado en núcleos y GRUB."),
+        t("k11", "micro", "DIG", "🧠 +1 Blurting", "10m", "Repaso +1 DIG UD01", "Diferencias IT/OT y ejemplos de cada THD."),
+        t("k12", "tarde", "FH", "📖 Día 0 · Leer PDF", "2h", "FH UD01 (Parte 2): Placa base, caché y POST", "Completar lectura del PDF (sockets, RAM, pitidos BIOS) + verificar subidas plataforma.")
+      ]
+    },
+    {
+      date: "2026-12-15", label: "Mar 15 dic", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k13", "micro", "GBD", "📝 +3 Repaso", "12m", "Repaso +3 GBD UD01", "Repasar puntos flojos del domingo."),
+        t("k14", "micro", "FH", "🧠 +1 Blurting", "12m", "Repaso +1 FH UD01 completo", "Esquema rápido de placa base, buses y secuencia POST."),
+        t("k15", "tarde", "SOS", "📖 Día 0 · Leer PDF", "1h", "SOS UD01: ODS, criterios ASG y EINF", "Lectura completa del resumen PDF de Sostenibilidad.")
+      ]
+    },
+    {
+      date: "2026-12-16", label: "Mié 16 dic", badges: ["⚠️ Límite IPE UD01"],
+      tasks: [
+        t("k16", "micro", "SOS", "🧠 +1 Blurting", "10m", "Repaso +1 SOS UD01", "ODS, dimensiones ASG y grupos de interés."),
+        t("k17", "micro", "DIG", "📝 +3 Repaso", "10m", "Repaso +3 DIG UD01 + mini-test", "Test rápido de 10 preguntas."),
+        t("k18", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT02: Paquetes apt/dpkg, RPM y repositorios", "Leer resumen PDF de software libre/propietario y comandos Ubuntu.")
+      ]
+    },
+    {
+      date: "2026-12-17", label: "Jue 17 dic", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k19", "micro", "ISO", "🧠 +1 Blurting", "12m", "Repaso +1 ISO UT02", "Comandos dpkg, apt, tar y /etc/apt/sources.list."),
+        t("k20", "micro", "FH", "⚡ +7 Rápido", "10m", "Repaso +7 FH UD05", "Barrido rápido del esquema de 1 carilla."),
+        t("k21", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD01 (Parte 1): Conceptos PRL y factores de riesgo", "Leer primera mitad del PDF resumen de PRL.")
+      ]
+    },
+    {
+      date: "2026-12-18", label: "Vie 18 dic", badges: [],
+      tasks: [
+        t("k22", "micro", "ISO", "⚡ +7 Rápido", "10m", "Repaso +7 ISO UT01", "Flashcards clave de arranque y licencias."),
+        t("k23", "micro", "IPE", "🧠 +1 Blurting", "12m", "Repaso +1 IPE UD01 (Parte 1)", "Diferencia accidente trabajo vs enfermedad profesional."),
+        t("k24", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD02 (Parte 1): Diagramas Entidad-Relación", "Entidades fuertes/débiles, cardinalidades y jerarquías.")
+      ]
+    },
+    {
+      date: "2026-12-19", label: "Sáb 19 dic", badges: ["Finde"],
+      tasks: [
+        t("k25", "micro", "GBD", "⚡ +7 Rápido", "10m", "Repaso +7 GBD UD01", "Barrido de almacenamiento y ANSI-SPARC."),
+        t("k26", "micro", "GBD", "🧠 +1 Blurting", "12m", "Repaso +1 GBD UD02 (Parte 1)", "Reglas de cardinalidad y claves."),
+        t("k27", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD01 (Parte 2): Gestión PRL, EPI y emergencias", "Comité Seguridad y Salud, señalización y protocolo PAS."),
+        t("k28", "tarde", "ISO", "📖 Día 0 · Leer PDF", "1h", "ISO UT03 (Parte 1): Registro Windows y arranque", "msconfig, bcdedit, GRUB2 y las 5 claves raíz del Registro.")
+      ]
+    },
+    {
+      date: "2026-12-20", label: "Dom 20 dic", badges: ["Finde"],
+      tasks: [
+        t("k29", "micro", "ISO", "📝 +3 Repaso", "12m", "Repaso +3 ISO UT02", "Paquetes y controladores."),
+        t("k30", "micro", "IPE", "🧠 +1 Blurting", "10m", "Repaso +1 IPE UD01 completo", "Modalidades preventivas y señales."),
+        t("k31", "tarde", "ISO", "📖 Día 0 · Leer PDF", "45m", "ISO UT03 (Parte 2): Servicios, cron y logs", "systemctl, services.msc, crontab y /var/log."),
+        t("k32", "tarde", "GBD", "📖 Día 0 · Leer PDF", "1h 15m", "GBD UD02 (Parte 2): Paso a tablas y Normalización", "Transformación E/R a relacional y 1FN, 2FN, 3FN.")
+      ]
+    },
+    {
+      date: "2026-12-21", label: "Lun 21 dic", badges: [],
+      tasks: [
+        t("k33", "micro", "FH", "⚡ +7 Rápido", "12m", "Repaso +7 FH UD01", "Von Neumann, registros CPU y pitidos POST."),
+        t("k34", "micro", "GBD", "🧠 +1 Blurting", "12m", "Repaso +1 GBD UD02 (Paso a tablas)", "Reglas de relaciones N:M, 1:N y 1:1."),
+        t("k35", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT04: Usuarios, grupos, permisos y perfiles", "lusrmgr.msc, net user, /etc/passwd, /etc/shadow, useradd y UAC.")
+      ]
+    },
+    {
+      date: "2026-12-22", label: "Mar 22 dic", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k36", "micro", "SOS", "⚡ +7 Rápido", "10m", "Repaso +7 SOS UD01", "ODS y criterios ASG."),
+        t("k37", "micro", "ISO", "🧠 +1 Blurting", "12m", "Repaso +1 ISO UT04", "Campos de /etc/passwd y grupos predeterminados Windows."),
+        t("k38", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD02 (Parte 1): Contratos y jornada laboral", "Tipos de contratos, periodo de prueba y descansos.")
+      ]
+    },
+    {
+      date: "2026-12-23", label: "Mié 23 dic", badges: [],
+      tasks: [
+        t("k39", "micro", "GBD", "📝 +3 Repaso", "12m", "Repaso +3 GBD UD02", "Ejercicio corto de paso a tablas en papel."),
+        t("k40", "micro", "IPE", "🧠 +1 Blurting", "10m", "Repaso +1 IPE UD02 (Parte 1)", "Contratos formativos, indefinidos y temporales."),
+        t("k41", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT05: Sistemas de archivos, permisos y cuotas", "ext4/NTFS, fstab, chmod, chown, umask y ACL.")
+      ]
+    },
+    {
+      date: "2026-12-24", label: "Jue 24 dic", badges: ["🎄 Viaje Nochebuena · Portátil"],
+      tasks: [
+        t("k42", "micro", "ISO", "🧠 +1 Blurting", "15m", "Repaso +1 ISO UT05 (oral/notas móvil)", "Permisos octales/simbólicos y montaje fstab."),
+        t("k43", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD02 (Parte 2): Nóminas, despidos y Seg. Social", "Lectura ligera en tablet/móvil de nóminas y prestaciones.")
+      ]
+    },
+    {
+      date: "2026-12-25", label: "Vie 25 dic", badges: ["🎄 Navidad · Ligero"],
+      tasks: [
+        t("k44", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso +1 IPE UD02 (Parte 2)", "Tipos de despido e indemnizaciones."),
+        t("k45", "tarde", "DIG", "📝 Mini-test", "30m", "Batería de tests DIG UD01 + SOS UD01", "Repaso ligero desde el móvil.")
+      ]
+    },
+    {
+      date: "2026-12-26", label: "Sáb 26 dic", badges: ["🎄 Viaje · Vuelta"],
+      tasks: [
+        t("k46", "micro", "ISO", "📝 +3 Repaso", "15m", "Repaso +3 ISO UT05", "Comandos de permisos y cuotas."),
+        t("k47", "tarde", "ISO", "⚡ +7 Rápido", "45m", "Repaso +7 ISO UT03 y UT04", "Comandos de usuarios y servicios.")
+      ]
+    },
+    {
+      date: "2026-12-27", label: "Dom 27 dic", badges: ["Finde"],
+      tasks: [
+        t("k48", "micro", "GBD", "⚡ +7 Rápido", "15m", "Repaso +7 GBD UD02", "Repaso de normalización 1FN–3FN."),
+        t("k49", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD03 (Parte 1): SQL DDL, tipos de datos y claves", "CREATE DATABASE/TABLE, PRIMARY KEY, FOREIGN KEY y restricciones.")
+      ]
+    },
+    {
+      date: "2026-12-28", label: "Lun 28 dic", badges: [],
+      tasks: [
+        t("k50", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repaso +1 GBD UD03 (Parte 1)", "Escribir de memoria sintaxis CREATE TABLE con FK."),
+        t("k51", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD03 (Parte 2): ON DELETE/UPDATE, vistas y motores", "InnoDB vs MyISAM, ALTER TABLE, CREATE VIEW y GRANT/REVOKE.")
+      ]
+    },
+    {
+      date: "2026-12-29", label: "Mar 29 dic", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k52", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repaso +1 GBD UD03 (Parte 2)", "Reglas CASCADE/RESTRICT/SET NULL y motores MySQL."),
+        t("k53", "tarde", "IPE", "⚡ +7 Rápido", "1h", "Repaso +7 IPE UD01 y UD02 completo", "Esquema general de plazos, contratos y PRL.")
+      ]
+    },
+    {
+      date: "2026-12-30", label: "Mié 30 dic", badges: [],
+      tasks: [
+        t("k54", "micro", "ISO", "⚡ +7 Rápido", "15m", "Repaso +7 ISO UT05", "Repaso final de permisos y sistemas de archivos."),
+        t("k55", "tarde", "EXAM", "📝 Test global", "2h", "Test global de cierre de diciembre (14 unidades)", "Detectar los 3 temas con más fallos para reforzar en enero.")
+      ]
+    },
+    {
+      date: "2026-12-31", label: "Jue 31 dic", badges: ["🏋️ Gym · Nochevieja"],
+      tasks: [
+        t("k56", "micro", "GBD", "📝 +3 Repaso", "20m", "Repaso +3 GBD UD03 completo", "Repasar sintaxis SQL DDL y vistas."),
+        t("k57", "tarde", "FH", "🧠 Feynman", "1h", "Repaso de los 3 puntos más flojos del test global", "Sesión ligera antes de Nochevieja.")
+      ]
+    },
+    {
+      date: "2027-01-01", label: "Vie 1 ene", badges: ["🎉 Año Nuevo · Ligero"],
+      tasks: [
+        t("k58", "tarde", "DIG", "📝 Mini-test", "30m", "Flashcards libres de los módulos que prefieras", "Día flexible de descanso.")
+      ]
+    },
+    {
+      date: "2027-01-02", label: "Sáb 2 ene", badges: ["Finde"],
+      tasks: [
+        t("k59", "micro", "GBD", "⚡ +7 Rápido", "15m", "Repaso +7 GBD UD03", "Comprobar retención de SQL DDL."),
+        t("k60", "tarde", "GBD", "📝 Práctica papel", "2h", "Ejercicios de examen GBD: E/R + Paso a tablas", "Resolver 2 supuestos completos en papel sin mirar apuntes.")
+      ]
+    },
+    {
+      date: "2027-01-03", label: "Dom 3 ene", badges: ["Finde"],
+      tasks: [
+        t("k61", "micro", "FH", "📝 Mini-test", "15m", "Flashcards FH UD01 + UD05", "Repaso de registros CPU y pitidos POST."),
+        t("k62", "tarde", "GBD", "📝 Práctica papel", "2h", "Ejercicios de examen GBD: Normalización + DDL SQL", "Escribir tablas CREATE TABLE en papel a partir de un esquema relacional.")
+      ]
+    },
+    {
+      date: "2027-01-04", label: "Lun 4 ene", badges: [],
+      tasks: [
+        t("k63", "micro", "ISO", "📝 Mini-test", "15m", "Flashcards comandos ISO UT01–UT03", "grub-install, bcdedit, systemctl, crontab."),
+        t("k64", "tarde", "ISO", "📝 Práctica papel", "2h", "Batería de comandos Linux y Windows (UT01–UT05)", "Escribir comandos de usuarios, permisos, montaje y arranque en papel.")
+      ]
+    },
+    {
+      date: "2027-01-05", label: "Mar 5 ene", badges: ["👑 Reyes · Descanso"],
+      tasks: [
+        t("k65", "micro", "DIG", "📝 Mini-test", "10m", "Opcional: 10 flashcards en el móvil", "Día libre por Reyes.")
+      ]
+    },
+    {
+      date: "2027-01-06", label: "Mié 6 ene", badges: ["👑 Reyes · Descanso"],
+      tasks: [
+        t("k66", "micro", "SOS", "📝 Mini-test", "10m", "Opcional: 10 flashcards en el móvil", "Día libre por Reyes.")
+      ]
+    },
+    {
+      date: "2027-01-07", label: "Jue 7 ene", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k67", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso rápido IPE UD01 (PRL)", "Modalidades preventivas y señales."),
+        t("k68", "tarde", "FH", "📝 Repaso profundo", "1h", "Repaso profundo FH UD01 (Von Neumann y memorias)", "Esquemas de ciclos de instrucción, caché y buses.")
+      ]
+    },
+    {
+      date: "2027-01-08", label: "Vie 8 ene", badges: [],
+      tasks: [
+        t("k69", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso rápido IPE UD02 (Laboral)", "Contratos, jornada y despidos."),
+        t("k70", "tarde", "FH", "📝 Repaso profundo", "2h", "FH UD01 + UD05: Placa base, POST y PRL hardware", "Tests y preguntas de desarrollo en papel.")
+      ]
+    },
+    {
+      date: "2027-01-09", label: "Sáb 9 ene", badges: ["Finde"],
+      tasks: [
+        t("k71", "micro", "DIG", "📝 Mini-test", "15m", "Test mezclado DIG UD01 + SOS UD01", "20 preguntas tipo examen."),
+        t("k72", "tarde", "ISO", "📝 Repaso profundo", "2h", "ISO UT01 a UT03: Núcleos, procesos, paquetes y Registro", "Resolver ejercicios de planificación FIFO/Round-Robin y comandos.")
+      ]
+    },
+    {
+      date: "2027-01-10", label: "Dom 10 ene", badges: ["Finde"],
+      tasks: [
+        t("k73", "micro", "GBD", "📝 Mini-test", "15m", "Test teórico GBD UD01 + UD03 (motores/ACID)", "Preguntas tipo test de ficheros e InnoDB/MyISAM."),
+        t("k74", "tarde", "ISO", "📝 Repaso profundo", "2h", "ISO UT04 y UT05: Usuarios, permisos, ACL y cuotas", "Preparar ejercicios tipo tarea para la entrega del 26 ene.")
+      ]
+    },
+    {
+      date: "2027-01-11", label: "Lun 11 ene", badges: [],
+      tasks: [
+        t("k75", "micro", "FH", "🧠 +1 Blurting", "15m", "Esquema rápido FH UD05", "Repaso sin mirar."),
+        t("k76", "tarde", "GBD", "📤 Entrega tarea", "2h", "Avanzar tarea obligatoria GBD UD03 (límite 18 ene)", "Redactar scripts SQL DDL y capturas.")
+      ]
+    },
+    {
+      date: "2027-01-12", label: "Mar 12 ene", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k77", "micro", "ISO", "📝 Mini-test", "15m", "Flashcards ISO UT04–UT05", "Comandos useradd, usermod, chmod, fstab."),
+        t("k78", "tarde", "IPE", "📤 Entrega tarea", "1h", "Avanzar tarea obligatoria IPE UD02 (límite 20 ene)", "Supuestos de contratos y nómina.")
+      ]
+    },
+    {
+      date: "2027-01-13", label: "Mié 13 ene", badges: [],
+      tasks: [
+        t("k79", "micro", "DIG", "📝 Mini-test", "15m", "Test rápido DIG UD01", "10 preguntas tipo examen."),
+        t("k80", "tarde", "GBD", "📤 Entrega tarea", "2h", "Rematar y revisar tarea GBD UD03", "Dejar lista para subir antes del lunes 18.")
+      ]
+    },
+    {
+      date: "2027-01-14", label: "Jue 14 ene", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k81", "micro", "SOS", "📝 Mini-test", "15m", "Test rápido SOS UD01", "10 preguntas tipo examen."),
+        t("k82", "tarde", "IPE", "📤 Entrega tarea", "1h", "Rematar tarea IPE UD02", "Dejar lista para entregar.")
+      ]
+    },
+    {
+      date: "2027-01-15", label: "Vie 15 ene", badges: [],
+      tasks: [
+        t("k83", "micro", "FH", "📝 Mini-test", "15m", "Test completo FH UD01 + UD05", "Comprobar fallos."),
+        t("k84", "tarde", "ISO", "📤 Entrega tarea", "2h", "Avanzar tareas ISO UT04 y UT05 (límite 26 ene)", "Prácticas de usuarios, grupos y permisos.")
+      ]
+    },
+    {
+      date: "2027-01-16", label: "Sáb 16 ene", badges: ["Finde"],
+      tasks: [
+        t("k85", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso rápido plazos y derechos IPE", "Sin mirar apuntes."),
+        t("k86", "tarde", "GBD", "📝 Repaso profundo", "2h", "Supuesto global GBD (UD01 + UD02 + UD03)", "De enunciado a E/R, paso a tablas, 3FN y SQL DDL.")
+      ]
+    },
+    {
+      date: "2027-01-17", label: "Dom 17 ene", badges: ["Finde", "⚠️ Subir GBD UD03"],
+      tasks: [
+        t("k87", "micro", "GBD", "📤 Entrega tarea", "15m", "Verificar subida tarea GBD UD03 en plataforma", "Vence mañana lunes 18."),
+        t("k88", "tarde", "ISO", "📤 Entrega tarea", "2h", "Completar prácticas pendientes de ISO UT04 y UT05", "Dejar encarriladas antes del finde de Madrid.")
+      ]
+    },
+    {
+      date: "2027-01-18", label: "Lun 18 ene", badges: ["⚠️ Límite GBD UD03"],
+      tasks: [
+        t("k89", "micro", "IPE", "📤 Entrega tarea", "15m", "Revisar tarea IPE UD02 (vence miércoles 20)", "Comprobar formato y cálculos."),
+        t("k90", "tarde", "ISO", "📝 Repaso profundo", "2h", "Repaso integral ISO (UT01 a UT05) + comandos", "Batería completa de comandos y preguntas tipo test.")
+      ]
+    },
+    {
+      date: "2027-01-19", label: "Mar 19 ene", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k91", "micro", "DIG", "📝 Mini-test", "15m", "Test DIG UD01 + SOS UD01", "Repaso rápido."),
+        t("k92", "tarde", "FH", "📝 Repaso profundo", "1h", "Repaso esquemas FH UD01 y UD05", "Foco en buses, registros y diagnóstico POST.")
+      ]
+    },
+    {
+      date: "2027-01-20", label: "Mié 20 ene", badges: ["⚠️ Límite IPE UD02"],
+      tasks: [
+        t("k93", "micro", "GBD", "📝 Mini-test", "15m", "Test rápido SQL DDL y restricciones", "InnoDB, claves ajenas y vistas."),
+        t("k94", "tarde", "ISO", "📤 Entrega tarea", "2h", "Cerrar y subir tareas ISO UT04 y UT05", "Dejar entregadas antes de viajar el viernes.")
+      ]
+    },
+    {
+      date: "2027-01-21", label: "Jue 21 ene", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k95", "micro", "IPE", "📝 Mini-test", "15m", "Test IPE UD01 + UD02", "Repaso de contratos y PRL."),
+        t("k96", "tarde", "GBD", "📝 Repaso profundo", "1h", "Repaso fallos habituales en E/R y paso a tablas", "Preparación para simulacro.")
+      ]
+    },
+    {
+      date: "2027-01-22", label: "Vie 22 ene", badges: [],
+      tasks: [
+        t("k97", "micro", "ISO", "📝 Mini-test", "15m", "Flashcards comandos ISO", "En el móvil."),
+        t("k98", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro ISO en papel (sin apuntes)", "Cronometrado 1h 30m + 30m corrección.")
+      ]
+    },
+    {
+      date: "2027-01-23", label: "Sáb 23 ene", badges: ["Finde"],
+      tasks: [
+        t("k99", "micro", "DIG", "📝 Mini-test", "15m", "Test DIG + SOS", "20 preguntas."),
+        t("k100", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro Fundamentos de Hardware en papel", "Cronometrado + revisión de fallos.")
+      ]
+    },
+    {
+      date: "2027-01-24", label: "Dom 24 ene", badges: ["Finde"],
+      tasks: [
+        t("k101", "micro", "IPE", "📝 Mini-test", "15m", "Flashcards IPE", "Repaso rápido."),
+        t("k102", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro Bases de Datos en papel (E/R + SQL)", "Cronometrado + revisión de sintaxis.")
+      ]
+    },
+    {
+      date: "2027-01-25", label: "Lun 25 ene", badges: ["Cuenta atrás -7 días"],
+      tasks: [
+        t("k103", "micro", "ISO", "🧠 +1 Blurting", "15m", "Repasar fallos del simulacro de ISO", "Solo lo que fallaste."),
+        t("k104", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro IPE I + tests finales DIG y SOS", "Cerrar simulacros de los 6 módulos.")
+      ]
+    },
+    {
+      date: "2027-01-26", label: "Mar 26 ene", badges: ["⚠️ Límite ISO UT04-05", "🏋️ Gym"],
+      tasks: [
+        t("k105", "micro", "FH", "🧠 +1 Blurting", "15m", "Repasar fallos del simulacro de FH", "Solo lo que fallaste."),
+        t("k106", "tarde", "GBD", "📝 Repaso final", "1h", "Repaso esquemas GBD UD01–UD03", "Paso a tablas y comandos DDL.")
+      ]
+    },
+    {
+      date: "2027-01-27", label: "Mié 27 ene", badges: ["Cuenta atrás -5 días"],
+      tasks: [
+        t("k107", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repasar fallos del simulacro de GBD", "Restricciones FK y normalización."),
+        t("k108", "tarde", "FH", "📝 Repaso final", "2h", "Repaso final completo Fundamentos de Hardware", "UD01 y UD05 listos para el martes 2.")
+      ]
+    },
+    {
+      date: "2027-01-28", label: "Jue 28 ene", badges: ["🏋️ Gym · 1h tarde"],
+      tasks: [
+        t("k109", "micro", "DIG", "⚡ +7 Rápido", "15m", "Último repaso esquemas DIG + SOS", "10 min cada uno."),
+        t("k110", "tarde", "IPE", "📝 Repaso final", "1h", "Repaso final esquemas IPE UD01 y UD02", "Leyes, contratos y cálculos.")
+      ]
+    },
+    {
+      date: "2027-01-29", label: "Vie 29 ene", badges: ["Cuenta atrás -3 días · Foco ISO"],
+      tasks: [
+        t("k111", "micro", "ISO", "📝 Mini-test", "15m", "Batería test ISO UT01–UT02", "En el móvil."),
+        t("k112", "tarde", "ISO", "📝 Repaso final", "2h", "Repaso exclusivo ISO: UT01, UT02 y UT03", "Arranque, GRUB, paquetes, Registro y cron.")
+      ]
+    },
+    {
+      date: "2027-01-30", label: "Sáb 30 ene", badges: ["Finde · Foco ISO"],
+      tasks: [
+        t("k113", "micro", "ISO", "📝 Mini-test", "15m", "Batería test ISO UT04–UT05", "En el móvil."),
+        t("k114", "tarde", "ISO", "📝 Repaso final", "2h", "Repaso exclusivo ISO: UT04, UT05 y comandos", "Usuarios, permisos, chmod/chown y fstab.")
+      ]
+    },
+    {
+      date: "2027-01-31", label: "Dom 31 ene", badges: ["Víspera examen ISO"],
+      tasks: [
+        t("k115", "micro", "ISO", "⚡ +7 Rápido", "20m", "Lectura rápida de tarjetas de comandos ISO", "Sin saturarte."),
+        t("k116", "tarde", "ISO", "🧠 Feynman", "1h 30m", "Repaso suave esquemas ISO y descanso temprano", "Preparar DNI, bolígrafos y descansar bien.")
+      ]
+    },
+    {
+      date: "2027-02-01", label: "Lun 1 feb", badges: ["🎯 EXAMEN ISO 08:30"],
+      tasks: [
+        t("k117", "micro", "ISO", "🎯 EXAMEN", "2h 30m", "08:30–11:00 · Examen presencial ISO", "Al salir, descansar hasta después de comer."),
+        t("k118", "tarde", "FH", "📝 Repaso final", "2h", "16:30–19:30 · Repaso exclusivo FH (UD01 y UD05)", "Von Neumann, registros, POST y PRL.")
+      ]
+    },
+    {
+      date: "2027-02-02", label: "Mar 2 feb", badges: ["🎯 3 EXÁMENES TARDE"],
+      tasks: [
+        t("k119", "micro", "DIG", "⚡ +7 Rápido", "25m", "Lectura rápida esquemas DIG UD01 y SOS UD01", "Por la mañana sin agobios."),
+        t("k120", "tarde", "EXAM", "🎯 EXÁMENES", "5h", "15:30 DIG · 17:00 SOS · 18:30 Hardware", "Maratón de tarde."),
+        t("k121", "tarde", "GBD", "⚡ +7 Rápido", "45m", "21:15–22:00 · Esquemas paso a tablas y DDL SQL", "Repaso visual ligero antes de dormir.")
+      ]
+    },
+    {
+      date: "2027-02-03", label: "Mié 3 feb", badges: ["🎯 ÚLTIMO DÍA EXÁMENES"],
+      tasks: [
+        t("k122", "micro", "GBD", "🎯 EXAMEN", "2h 30m", "08:30–11:00 · Examen presencial Bases de Datos", "E/R, paso a tablas, normalización y SQL."),
+        t("k123", "tarde", "IPE", "🎯 EXAMEN", "1h 30m", "15:30–17:00 · Examen presencial IPE I", "¡Fin de los exámenes de febrero!")
+      ]
     }
+  ];
+}
 
-    function toggleSyncPanel() {
-      const b = document.getElementById("syncBody");
-      const i = document.getElementById("toggleIcon");
-      const show = b.style.display === "none";
-      b.style.display = show ? "block" : "none";
-      i.textContent = show ? "▼" : "▶";
-    }
+let state = {
+  updatedAt: 0,
+  madridWeekend: "2027-01-22",
+  days: [],
+  matrix: {},
+  deadlines: {}
+};
 
-    function loadLocal() {
-      document.getElementById("ghToken").value = localStorage.getItem("asir_gh_token") || "";
-      document.getElementById("ghGistId").value = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          state = Object.assign(state, parsed);
-        } catch {}
-      }
-      document.getElementById("madridSelect").value = state.madridWeekend || "22-24";
-    }
+let currentFilter = "ALL";
+let openPostponeTaskId = null;
+let openAddDayDate = null;
+let saveTimeout = null;
 
-    function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+function todayISO() {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
-    function scheduleSync() {
-      state.updatedAt = Date.now();
-      saveLocal();
-      renderAll();
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(pushToGist, 700);
-    }
+function setStatus(type, text) {
+  document.getElementById("syncDot").className = "dot " + type;
+  document.getElementById("syncText").textContent = text;
+}
 
-    function saveCredentialsAndPull() {
-      const token = document.getElementById("ghToken").value.trim();
-      const gistId = document.getElementById("ghGistId").value.trim();
-      if (!token || !gistId) {
-        alert("Introduce tu GitHub Token y el Gist ID.");
+function toggleSyncPanel() {
+  document.getElementById("syncPanel").classList.toggle("open");
+}
+
+function switchTab(tab, el) {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("view-daily").classList.toggle("hidden", tab !== "daily");
+  document.getElementById("view-matrix").classList.toggle("hidden", tab !== "matrix");
+  document.getElementById("view-exams").classList.toggle("hidden", tab !== "exams");
+}
+
+function loadLocal() {
+  document.getElementById("ghToken").value = localStorage.getItem("asir_gh_token") || "";
+  document.getElementById("ghGistId").value = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
+
+  const raw = localStorage.getItem("asir_plan_v2");
+  if (raw) {
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+        state = parsed;
+        document.getElementById("madridSelect").value = state.madridWeekend || "2027-01-22";
         return;
       }
-      localStorage.setItem("asir_gh_token", token);
-      localStorage.setItem("asir_gh_gist", gistId);
-      pullFromGist();
-    }
+    } catch (e) {}
+  }
+  state = {
+    updatedAt: Date.now(),
+    madridWeekend: "2027-01-22",
+    days: buildInitialDays(),
+    matrix: {},
+    deadlines: {}
+  };
+}
 
-    async function pullFromGist() {
-      const token = localStorage.getItem("asir_gh_token");
-      const gistId = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
-      if (!token) {
-        setStatus("", "Modo local (pega tu token para sincronizar)");
-        return;
+function saveLocal() {
+  localStorage.setItem("asir_plan_v2", JSON.stringify(state));
+}
+
+function saveCredentialsAndPull() {
+  const token = document.getElementById("ghToken").value.trim();
+  const gistId = document.getElementById("ghGistId").value.trim();
+  if (!token || !gistId) {
+    alert("Introduce tu Token de GitHub y el Gist ID.");
+    return;
+  }
+  localStorage.setItem("asir_gh_token", token);
+  localStorage.setItem("asir_gh_gist", gistId);
+  pullFromGist();
+}
+
+async function pullFromGist() {
+  const token = localStorage.getItem("asir_gh_token");
+  const gistId = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
+  if (!token) {
+    setStatus("", "Local (configura token)");
+    return;
+  }
+  setStatus("busy", "Sincronizando...");
+  try {
+    const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json"
+      },
+      cache: "no-store"
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const file = data.files && data.files[GIST_FILENAME];
+    if (file && file.content) {
+      const remote = JSON.parse(file.content);
+      if (remote && Array.isArray(remote.days) && remote.days.length > 0) {
+        state = remote;
+        document.getElementById("madridSelect").value = state.madridWeekend || "2027-01-22";
+        saveLocal();
+        renderAll();
+        setStatus("ok", "Sincronizado " + new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}));
+      } else {
+        await pushToGist();
       }
-      setStatus("busy", "Sincronizando...");
-      try {
-        const res = await fetch(`https://api.github.com/gists/${gistId}`, { headers: { "Authorization": `Bearer ${token}`, "Accept": "application/vnd.github+json" },
-          cache: "no-store"
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        const file = data.files && data.files[GIST_FILENAME];
-        if (file && file.content) {
-          const remote = JSON.parse(file.content);
-          if (remote && typeof remote.days === "object") {
-            state = Object.assign(state, remote);
-            document.getElementById("madridSelect").value = state.madridWeekend || "22-24";
-            saveLocal();
-            renderAll();
-            setStatus("ok", "Sincronizado (" + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) + ")");
-          } else {
-            await pushToGist();
-          }
+    }
+  } catch (err) {
+    console.error(err);
+    setStatus("err", "Error Gist");
+  }
+}
+
+async function pushToGist() {
+  const token = localStorage.getItem("asir_gh_token");
+  const gistId = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
+  if (!token) {
+    setStatus("", "Guardado local");
+    return;
+  }
+  setStatus("busy", "Guardando...");
+  try {
+    const res = await fetch(`https://api.github.com/gists/${gistId}`, {
+      method: "PATCH",
+      headers: {
+        "Authorization": `Bearer ${token}`,
+        "Accept": "application/vnd.github+json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        files: {
+          [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) }
         }
-      } catch (e) {
-        console.error(e);
-        setStatus("err", "Error de conexión con Gist");
-      }
+      })
+    });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    setStatus("ok", "Guardado " + new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}));
+  } catch (err) {
+    console.error(err);
+    setStatus("err", "Error al guardar");
+  }
+}
+
+function scheduleSync() {
+  state.updatedAt = Date.now();
+  saveLocal();
+  renderAll();
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(pushToGist, 600);
+}
+
+function resetPlan() {
+  if (!confirm("¿Restaurar el calendario original? Se reiniciarán las tareas pospuestas y marcas.")) return;
+  state.days = buildInitialDays();
+  state.matrix = {};
+  state.deadlines = {};
+  scheduleSync();
+}
+
+function changeMadridWeekend(val) {
+  state.madridWeekend = val;
+  scheduleSync();
+}
+
+function toggleTask(dayIdx, taskId) {
+  const task = state.days[dayIdx].tasks.find(x => x.id === taskId);
+  if (task) {
+    task.done = !task.done;
+    scheduleSync();
+  }
+}
+
+function togglePostponeBox(taskId) {
+  openPostponeTaskId = openPostponeTaskId === taskId ? null : taskId;
+  renderDays();
+}
+
+function moveTask(fromDayIdx, taskId, targetDate, targetBlock) {
+  const fromDay = state.days[fromDayIdx];
+  const taskIdx = fromDay.tasks.findIndex(x => x.id === taskId);
+  if (taskIdx === -1) return;
+
+  const toDay = state.days.find(d => d.date === targetDate);
+  if (!toDay) {
+    alert("La fecha elegida está fuera del rango del plan (11 dic – 3 feb).");
+    return;
+  }
+
+  const [task] = fromDay.tasks.splice(taskIdx, 1);
+  if (!task.movedFrom) task.movedFrom = fromDay.label;
+  if (targetBlock) task.block = targetBlock;
+  toDay.tasks.push(task);
+
+  openPostponeTaskId = null;
+  scheduleSync();
+}
+
+function toggleAddDay(date) {
+  openAddDayDate = openAddDayDate === date ? null : date;
+  renderDays();
+}
+
+function addCustomTask(dayIdx) {
+  const day = state.days[dayIdx];
+  const block = document.getElementById(`add_block_${day.date}`).value;
+  const mod = document.getElementById(`add_mod_${day.date}`).value;
+  const title = document.getElementById(`add_title_${day.date}`).value.trim();
+  if (!title) return;
+
+  day.tasks.push(t("c_" + Date.now(), block, mod, "📌 Extra", "30m", title, "Tarea añadida manualmente."));
+  openAddDayDate = null;
+  scheduleSync();
+}
+
+function deleteTask(dayIdx, taskId) {
+  state.days[dayIdx].tasks = state.days[dayIdx].tasks.filter(x => x.id !== taskId);
+  scheduleSync();
+}
+
+function setFilter(f, el) {
+  currentFilter = f;
+  document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  el.classList.add("active");
+  renderDays();
+}
+
+function scrollToToday() {
+  const today = todayISO();
+  const el = document.getElementById("day-" + today) || document.getElementById("day-2026-12-12");
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function isMadridDay(dateStr) {
+  if (!state.madridWeekend || state.madridWeekend === "none") return false;
+  const start = new Date(state.madridWeekend + "T00:00:00");
+  const curr = new Date(dateStr + "T00:00:00");
+  const diff = (curr - start) / 86400000;
+  return diff >= 0 && diff <= 2;
+}
+
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[m]));
+}
+
+function renderDays() {
+  const container = document.getElementById("daysContainer");
+  container.innerHTML = "";
+  const today = todayISO();
+
+  state.days.forEach((day, dayIdx) => {
+    let tasks = day.tasks;
+    if (currentFilter === "PENDING") {
+      if (tasks.every(x => x.done)) return;
+    } else if (currentFilter !== "ALL") {
+      tasks = tasks.filter(x => x.mod === currentFilter);
+      if (tasks.length === 0) return;
     }
 
-    async function pushToGist() {
-      const token = localStorage.getItem("asir_gh_token");
-      const gistId = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
-      if (!token) {
-        setStatus("", "Guardado en local (sin token)");
-        return;
-      }
-      setStatus("busy", "Guardando en Gist...");
-      try {
-        const res = await fetch(`https://api.github.com/gists/${gistId}`, { method: "PATCH", headers: { "Authorization": `Bearer ${token}`,
-            "Accept": "application/vnd.github+json",
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            files: { [GIST_FILENAME]: { content: JSON.stringify(state, null, 2) } }
-          })
-        });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        setStatus("ok", "Guardado (" + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"}) + ")");
-      } catch (e) {
-        console.error(e);
-        setStatus("err", "Error al guardar en Gist");
-      }
-    }
+    const isToday = day.date === today;
+    const allDone = day.tasks.length > 0 && day.tasks.every(x => x.done);
+    const madrid = isMadridDay(day.date);
 
-    function switchTab(tab, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["daily", "matrix", "exams"].forEach(v => {
-        document.getElementById("view-" + v).classList.toggle("hidden", v !== tab);
-      });
-    }
+    const microTasks = tasks.filter(x => x.block === "micro");
+    const tardeTasks = tasks.filter(x => x.block !== "micro");
 
-    function changeMadridWeekend(val) {
-      state.madridWeekend = val;
-      scheduleSync();
-    }
+    const next1 = state.days[dayIdx + 1] ? state.days[dayIdx + 1].date : day.date;
+    const next2 = state.days[dayIdx + 2] ? state.days[dayIdx + 2].date : next1;
 
-    function toggleHideDone() {
-      state.hideDone = !state.hideDone;
-      saveLocal();
-      renderDays();
-    }
-
-    function toggleDayBlock(key) {
-      state.days[key] = !state.days[key];
-      scheduleSync();
-    }
-
-    function toggleMatrix(key) {
-      state.matrix[key] = !state.matrix[key];
-      scheduleSync();
-    }
-
-    function toggleDeadline(id) {
-      state.tasks[id] = !state.tasks[id];
-      scheduleSync();
-    }
-
-    function renderDays() {
-      const container = document.getElementById("daysContainer");
-      container.innerHTML = "";
-      DAYS.forEach(d => {
-        const isMadrid = d.madridKey && d.madridKey === state.madridWeekend;
-        const mDone = !!state.days[d.id + "_m"];
-        const bDone = !!state.days[d.id + "_b"];
-        if (state.hideDone && mDone && bDone) return;
-
-        const cardType = isMadrid ? "trip" : (d.type || "");
-        const tagText = isMadrid ? "✈️ Viaje Madrid (Bloqueado)" : d.tag;
-        const badgeClass = isMadrid || d.type === "trip" ? "purple" : (d.type === "exam" ? "err" : (d.type === "special" ? "warn" : ""));
-        const microTxt = isMadrid ? "Bloqueado por viaje a Madrid (opcional: flashcards rápidas)" : d.micro;
-        const mainTxt = isMadrid ? "Bloqueado por viaje a Madrid" : d.main;
-
-        const card = document.createElement("div");
-        card.className = "day-card " + cardType;
-        card.innerHTML = `
-          <div class="day-top">
-            <span class="day-date">${d.date}</span>
-            <span class="badge ${badgeClass}">${tagText}</span>
+    const renderTaskList = (list) => list.map(tk => `
+      <div class="task-row ${tk.done ? "done" : ""}">
+        <input type="checkbox" class="task-check" ${tk.done ? "checked" : ""} onchange="toggleTask(${dayIdx}, '${tk.id}')" />
+        <div class="task-body">
+          <div class="task-tags">
+            <span class="mod-tag ${tk.mod}">${tk.mod}</span>
+            <span class="method-tag">${escapeHtml(tk.method)}</span>
+            <span class="dur-tag">⏱ ${escapeHtml(tk.dur)}</span>
+            ${tk.movedFrom ? `<span class="moved-tag">↪️ Desde ${escapeHtml(tk.movedFrom)}</span>` : ""}
           </div>
-          <div class="blocks-grid">
-            <label class="block-item ${mDone ? "done" : ""}">
-              <input type="checkbox" ${mDone ? "checked" : ""} onchange="toggleDayBlock('${d.id}_m')" />
-              <div>
-                <span class="block-label">☀️ MICRO-BLOQUE (TRABAJO / COMIDA)</span>
-                <span class="block-desc">${microTxt}</span>
+          <div class="task-title">${escapeHtml(tk.title)}</div>
+          ${tk.guide ? `<div class="task-guide">${escapeHtml(tk.guide)}</div>` : ""}
+
+          ${openPostponeTaskId === tk.id ? `
+            <div class="postpone-box">
+              <div style="font-size:0.75rem;color:var(--warn);font-weight:700;">¿Cuándo quieres hacer esta tarea?</div>
+              <div class="postpone-quick">
+                <button class="btn btn-warn btn-sm" onclick="moveTask(${dayIdx}, '${tk.id}', '${next1}', '${tk.block}')">Mañana (+1d)</button>
+                <button class="btn btn-warn btn-sm" onclick="moveTask(${dayIdx}, '${tk.id}', '${next2}', '${tk.block}')">Pasado (+2d)</button>
+                <button class="btn btn-ghost btn-sm" onclick="moveTask(${dayIdx}, '${tk.id}', '${day.date}', '${tk.block === "micro" ? "tarde" : "micro"}')">Cambiar de bloque hoy</button>
               </div>
-            </label>
-            <label class="block-item ${bDone ? "done" : ""}">
-              <input type="checkbox" ${bDone ? "checked" : ""} onchange="toggleDayBlock('${d.id}_b')" />
-              <div>
-                <span class="block-label">🌙 BLOQUE TARDE / FINDE</span>
-                <span class="block-desc">${mainTxt}</span>
+              <div class="postpone-custom">
+                <select id="pp_date_${tk.id}">
+                  ${state.days.map(d => `<option value="${d.date}" ${d.date === next1 ? "selected" : ""}>${d.label}</option>`).join("")}
+                </select>
+                <select id="pp_block_${tk.id}">
+                  <option value="micro" ${tk.block === "micro" ? "selected" : ""}>☀️ Micro-bloque</option>
+                  <option value="tarde" ${tk.block !== "micro" ? "selected" : ""}>🌙 Bloque tarde/finde</option>
+                </select>
+                <button class="btn btn-sm" onclick="moveTask(${dayIdx}, '${tk.id}', document.getElementById('pp_date_${tk.id}').value, document.getElementById('pp_block_${tk.id}').value)">Mover</button>
               </div>
-            </label>
+            </div>
+          ` : ""}
+        </div>
+        <div class="task-actions">
+          ${!tk.done ? `<button class="btn btn-warn btn-sm" onclick="togglePostponeBox('${tk.id}')" title="Posponer">⏭️</button>` : ""}
+          ${tk.id.startsWith("c_") ? `<button class="btn btn-danger btn-sm" onclick="deleteTask(${dayIdx}, '${tk.id}')" title="Borrar">✕</button>` : ""}
+        </div>
+      </div>
+    `).join("");
+
+    const badgesHtml = [
+      ...day.badges.map(b => `<span class="badge ${b.includes("⚠️") || b.includes("🎯") ? "warn" : ""}">${b}</span>`),
+      madrid ? `<span class="badge info">✈️ Viaje Madrid (pospone tarde si hace falta)</span>` : ""
+    ].join("");
+
+    const card = document.createElement("div");
+    card.className = `day-card ${isToday ? "is-today" : ""} ${allDone ? "all-done" : ""}`;
+    card.id = "day-" + day.date;
+
+    card.innerHTML = `
+      <div class="day-header">
+        <div class="day-title">
+          <span>${day.label}</span>
+          ${isToday ? `<span class="today-tag">Hoy</span>` : ""}
+        </div>
+        <div class="day-badges">${badgesHtml}</div>
+      </div>
+
+      ${microTasks.length ? `
+        <div class="block-box">
+          <div class="block-head">
+            <span>☀️ Micro-bloque · Repaso activo</span>
+            <span class="block-sub">20–25 min sin mirar</span>
           </div>
-        `;
-        container.appendChild(card);
-      });
-    }
+          ${renderTaskList(microTasks)}
+        </div>
+      ` : ""}
 
-    function renderMatrix() {
-      const body = document.getElementById("matrixBody");
-      body.innerHTML = "";
-      const cols = ["d0", "r1", "r3", "r7", "sim"];
-      UNITS.forEach(u => {
-        const tr = document.createElement("tr");
-        const checks = cols.map(c => {
-          const key = `${u.id}_${c}`;
-          return `<td class="center"><input type="checkbox" ${state.matrix[key] ? "checked" : ""} onchange="toggleMatrix('${key}')" /></td>`; }).join(""); tr.innerHTML = `<td><strong>${u.mod}</strong></td><td>${u.title}</td>${checks}`;
-        body.appendChild(tr);
-      });
-    }
-
-    function renderTasks() {
-      const box = document.getElementById("tasksContainer");
-      box.innerHTML = "";
-      DEADLINE_TASKS.forEach(t => {
-        const done = !!state.tasks[t.id];
-        const label = document.createElement("label");
-        label.className = "block-item " + (done ? "done" : "");
-        label.innerHTML = `
-          <input type="checkbox" ${done ? "checked" : ""} onchange="toggleDeadline('${t.id}')" />
-          <div>
-            <span class="block-label">📅 Límite: ${t.date}</span>
-            <span class="block-desc">${t.title}</span>
+      ${tardeTasks.length ? `
+        <div class="block-box">
+          <div class="block-head">
+            <span>🌙 Bloque Tarde / Finde</span>
+            <span class="block-sub">Estudio principal</span>
           </div>
-        `;
-        box.appendChild(label);
-      });
+          ${renderTaskList(tardeTasks)}
+        </div>
+      ` : ""}
+
+      <div class="day-footer">
+        <button class="btn btn-ghost btn-sm" onclick="toggleAddDay('${day.date}')">+ Añadir tarea</button>
+      </div>
+
+      ${openAddDayDate === day.date ? `
+        <div class="add-inline">
+          <select id="add_mod_${day.date}">
+            <option value="GBD">GBD</option>
+            <option value="ISO">ISO</option>
+            <option value="FH">FH</option>
+            <option value="IPE">IPE</option>
+            <option value="DIG">DIG</option>
+            <option value="SOS">SOS</option>
+          </select>
+          <select id="add_block_${day.date}">
+            <option value="tarde">🌙 Tarde/Finde</option>
+            <option value="micro">☀️ Micro-bloque</option>
+          </select>
+          <input type="text" id="add_title_${day.date}" placeholder="Describe la tarea..." />
+          <button class="btn btn-sm" onclick="addCustomTask(${dayIdx})">Guardar</button>
+        </div>
+      ` : ""}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleMatrix(unitId, step) {
+  const key = `${unitId}_${step}`;
+  state.matrix[key] = !state.matrix[key];
+  scheduleSync();
+}
+
+function renderMatrix() {
+  const container = document.getElementById("matrixContainer");
+  const steps = [
+    { id: "d0", label: "Día 0" },
+    { id: "r1", label: "+1" },
+    { id: "r3", label: "+3" },
+    { id: "r7", label: "+7" },
+    { id: "sim", label: "Simulacro" }
+  ];
+  container.innerHTML = UNITS.map(u => `
+    <div class="matrix-row">
+      <div>
+        <span class="mod-tag ${u.mod}">${u.mod}</span>
+        <strong style="font-size:0.86rem; margin-left:5px;">${u.name}</strong>
+      </div>
+      <div class="matrix-checks">
+        ${steps.map(s => `
+          <label class="m-pill">
+            <input type="checkbox" ${state.matrix[`${u.id}_${s.id}`] ? "checked" : ""} onchange="toggleMatrix('${u.id}', '${s.id}')" />
+            <span>${s.label}</span>
+          </label>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+}
+
+function toggleDeadline(id) {
+  state.deadlines[id] = !state.deadlines[id];
+  scheduleSync();
+}
+
+function renderDeadlines() {
+  const container = document.getElementById("deadlinesContainer");
+  container.innerHTML = DEADLINES.map(d => `
+    <div class="matrix-row">
+      <label style="display:flex;align-items:center;gap:9px;cursor:pointer;">
+        <input type="checkbox" class="task-check" ${state.deadlines[d.id] ? "checked" : ""} onchange="toggleDeadline('${d.id}')" />
+        <div>
+          <div style="font-size:0.88rem;font-weight:600;${state.deadlines[d.id] ? "text-decoration:line-through;color:var(--muted)" : ""}">${d.title}</div>
+          <div style="font-size:0.76rem;color:var(--warn)">Límite: ${d.due}</div>
+        </div>
+      </label>
+    </div>
+  `).join("");
+}
+
+function updateProgress() {
+  let total = 0, done = 0;
+  state.days.forEach(d => d.tasks.forEach(tk => {
+    total++;
+    if (tk.done) done++;
+  }));
+  const pct = total ? Math.round((done / total) * 100) : 0;
+  document.getElementById("progLabel").textContent = `Progreso general: ${pct}%`;
+  document.getElementById("progCount").textContent = `${done} / ${total} tareas`;
+  document.getElementById("progFill").style.width = pct + "%";
+}
+
+function exportJSON() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "progreso-asir.json";
+  a.click();
+}
+
+function importJSON(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      if (parsed && Array.isArray(parsed.days)) {
+        state = parsed;
+        scheduleSync();
+      }
+    } catch {
+      alert("Archivo JSON no válido.");
     }
+  };
+  reader.readAsText(file);
+}
 
-    function renderStats() {
-      const totalDayBlocks = DAYS.length * 2;
-      const doneDayBlocks = Object.values(state.days).filter(Boolean).length;
-      const pctDays = Math.round((doneDayBlocks / totalDayBlocks) * 100);
-      document.getElementById("statDays").textContent = `${pctDays}\% (${doneDayBlocks}/${totalDayBlocks})`; document.getElementById("barDays").style.width = pctDays + "\%";  const totalUnitChecks = UNITS.length * 5; const doneUnitChecks = Object.values(state.matrix).filter(Boolean).length; const pctUnits = Math.round((doneUnitChecks / totalUnitChecks) * 100); document.getElementById("statUnits").textContent = `${pctUnits}% (${doneUnitChecks}/${totalUnitChecks})`;
-      document.getElementById("barUnits").style.width = pctUnits + "%";
+function renderAll() {
+  updateProgress();
+  renderDays();
+  renderMatrix();
+  renderDeadlines();
+}
 
-      const doneTasks = Object.values(state.tasks).filter(Boolean).length;
-      const pctTasks = Math.round((doneTasks / DEADLINE_TASKS.length) * 100);
-      document.getElementById("statTasks").textContent = `${doneTasks} /${DEADLINE_TASKS.length}`;
-      document.getElementById("barTasks").style.width = pctTasks + "%";
-    }
-
-    function renderAll() {
-      renderDays();
-      renderMatrix();
-      renderTasks();
-      renderStats();
-    }
-
-    function exportJSON() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = "progreso-asir-backup.json";
-      a.click();
-    }
-
-    function importJSON(e) {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          if (parsed && typeof parsed.days === "object") {
-            state = Object.assign(state, parsed);
-            document.getElementById("madridSelect").value = state.madridWeekend || "22-24";
-            scheduleSync();
-          }
-        } catch {
-          alert("Archivo JSON no válido.");
-        }
-      };
-      r.readAsText(f);
-    }
-
-    loadLocal();
-    renderAll();
-    pullFromGist();
-  </script>
+loadLocal();
+renderAll();
+pullFromGist();
+</script>
 </body>
 </html>
