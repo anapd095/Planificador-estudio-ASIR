@@ -36,7 +36,6 @@
       margin: 0 auto 48px;
     }
 
-    /* Header & Sync */
     .topbar {
       display: flex;
       justify-content: space-between;
@@ -72,7 +71,6 @@
     .dot.busy { background: var(--warn); }
     .dot.err { background: var(--danger); }
 
-    /* Sync Panel */
     .sync-panel {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -140,7 +138,6 @@
       gap: 6px;
     }
 
-    /* Progress & Navigation Tabs */
     .summary-bar {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -192,7 +189,6 @@
       border-color: var(--accent);
     }
 
-    /* Controls Bar */
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -230,7 +226,6 @@
     }
     .madrid-box select { width: auto; padding: 5px 8px; font-size: 0.8rem; }
 
-    /* Day Card */
     .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -243,9 +238,7 @@
       border: 1.5px solid var(--accent);
       box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
     }
-    .day-card.all-done {
-      opacity: 0.72;
-    }
+    .day-card.all-done { opacity: 0.72; }
     .day-header {
       display: flex;
       justify-content: space-between;
@@ -297,7 +290,6 @@
       border-color: rgba(192, 132, 252, 0.35);
     }
 
-    /* Block Sections */
     .block-box {
       background: var(--card-inner);
       border: 1px solid var(--border);
@@ -324,7 +316,6 @@
       letter-spacing: 0;
     }
 
-    /* Individual Task Row */
     .task-row {
       display: flex;
       align-items: flex-start;
@@ -411,7 +402,6 @@
       flex-shrink: 0;
     }
 
-    /* Postpone Drawer inside task */
     .postpone-box {
       margin-top: 8px;
       padding: 8px;
@@ -434,7 +424,6 @@
     }
     @media (max-width: 520px) { .postpone-custom { grid-template-columns: 1fr; } }
 
-    /* Add Task inline */
     .day-footer {
       display: flex;
       justify-content: flex-end;
@@ -451,7 +440,6 @@
     }
     @media (max-width: 640px) { .add-inline { grid-template-columns: 1fr; } }
 
-    /* Matrix & Exams Views */
     .section-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -499,7 +487,7 @@
   <div class="topbar">
     <div>
       <div class="app-title">Planificador ASIR · Feb 2027</div>
-      <div class="app-sub">Repetición 1-2-7 · Tareas flexibles y posponibles</div>
+      <div class="app-sub">Enfoque Test + Desarrollo en Papel · Ciclo 1-2-7</div>
     </div>
     <div class="sync-pill" onclick="toggleSyncPanel()">
       <span class="dot" id="syncDot"></span>
@@ -572,7 +560,7 @@
   <!-- TAB 2: MATRIX 1-2-7 -->
   <div id="view-matrix" class="hidden">
     <div class="section-card">
-      <h3>Control de vueltas por unidad (Ciclo 1-2-7)</h3>
+      <h3>Control de vueltas por unidad (Test + Papel)</h3>
       <p style="font-size:0.8rem; color:var(--muted); margin-bottom:10px;">
         Marca cada fase conforme vayas completando las vueltas de las 14 unidades que entran en febrero.
       </p>
@@ -585,7 +573,7 @@
     <div class="section-card">
       <h3>📅 Calendario de Exámenes Presenciales (1 – 3 Feb 2027)</h3>
       <div class="matrix-row">
-        <div><strong>Lunes 1 feb · 08:30–11:00</strong><br><span style="font-size:0.82rem;color:var(--accent)">ISO (UT01 a UT05)</span> · Comandos Linux/Windows, permisos, arranque y supuestos.</div>
+        <div><strong>Lunes 1 feb · 08:30–11:00</strong><br><span style="font-size:0.82rem;color:var(--accent)">ISO (UT01 a UT05)</span> · Test con trampas + comandos Linux/Windows y supuestos en papel.</div>
       </div>
       <div class="matrix-row">
         <div><strong>Martes 2 feb · 15:30–16:30</strong><br><span style="font-size:0.82rem;color:#f472b6">Digitalización (UD01)</span> · Test rápido (10 preguntas).</div>
@@ -594,13 +582,13 @@
         <div><strong>Martes 2 feb · 17:00–18:00</strong><br><span style="font-size:0.82rem;color:#a3e635">Sostenibilidad (UD01)</span> · Test rápido (10 preguntas).</div>
       </div>
       <div class="matrix-row">
-        <div><strong>Martes 2 feb · 18:30–20:30</strong><br><span style="font-size:0.82rem;color:#fb923c">Fundamentos de Hardware (UD01 y UD05)</span> · Von Neumann, CPU, buses, BIOS/POST y PRL.</div>
+        <div><strong>Martes 2 feb · 18:30–20:30</strong><br><span style="font-size:0.82rem;color:#fb923c">Fundamentos de Hardware (UD01 y UD05)</span> · Test + esquema/cálculo de arquitectura, buses, BIOS/POST y PRL.</div>
       </div>
       <div class="matrix-row">
-        <div><strong>Miércoles 3 feb · 08:30–11:00</strong><br><span style="font-size:0.82rem;color:#34d399">Gestión de Bases de Datos (UD01 a UD03)</span> · E/R, paso a tablas, normalización y DDL SQL.</div>
+        <div><strong>Miércoles 3 feb · 08:30–11:00</strong><br><span style="font-size:0.82rem;color:#34d399">Gestión de Bases de Datos (UD01 a UD03)</span> · Test + ejercicio en papel de E/R, paso a tablas, normalización y SQL DDL.</div>
       </div>
       <div class="matrix-row">
-        <div><strong>Miércoles 3 feb · 15:30–17:00</strong><br><span style="font-size:0.82rem;color:#c084fc">IPE I (UD01 y UD02)</span> · PRL, contratos, jornada, nóminas y Seguridad Social.</div>
+        <div><strong>Miércoles 3 feb · 15:30–17:00</strong><br><span style="font-size:0.82rem;color:#c084fc">IPE I (UD01 y UD02)</span> · Test + supuesto práctico de PRL, contratos o nómina.</div>
       </div>
     </div>
 
@@ -641,7 +629,6 @@ const DEADLINES = [
   { id: "d7", title: "ISO UT04 y UT05 · Usuarios y archivos", due: "Martes 26 ene 2027" }
 ];
 
-// Helper to build structured tasks
 function t(id, block, mod, method, dur, title, guide, done = false) {
   return { id, block, mod, method, dur, title, guide, done, movedFrom: null };
 }
@@ -651,272 +638,272 @@ function buildInitialDays() {
     {
       date: "2026-12-11", label: "Vie 11 dic", badges: ["Inicio plan"],
       tasks: [
-        t("k1", "micro", "FH", "📝 Esquema rápido", "20m", "Esquema 1 carilla de FH UD05", "RD 486/1997, riesgo eléctrico/ESD, estados ACPI y residuos RAEE.", true),
-        t("k2", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT01: Lectura + esquema (núcleos, UEFI/GPT, GRUB)", "Subrayar PDF resumen y anotar comandos clave de arranque.", true)
+        t("k1", "micro", "FH", "🗂️ Esquema 1 carilla", "20m", "Esquema telegráfico FH UD05", "RD 486/1997, riesgo eléctrico/ESD, estados ACPI y RAEE.", true),
+        t("k2", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT01: Lectura PDF + tarjetas discriminación", "Núcleos, UEFI/GPT, GRUB y comandos de arranque.", true)
       ]
     },
     {
       date: "2026-12-12", label: "Sáb 12 dic", badges: ["Finde"],
       tasks: [
-        t("k3", "micro", "FH", "🧠 +1 Blurting", "10m", "Repaso +1 FH UD05 sin mirar", "Folio en blanco 5 min + comprobar fallos en el PDF."),
-        t("k4", "micro", "ISO", "🧠 +1 Blurting", "15m", "Repaso +1 ISO UT01 + flashcards", "Explicar arranque BIOS/UEFI y hacer tanda de tarjetas."),
-        t("k5", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD01: Sistemas de almacenamiento y modelos", "Leer con calma el resumen PDF (ficheros, ANSI-SPARC, NoSQL) y dibujar esquema en sucio.")
+        t("k3", "micro", "FH", "📝 +1 Test + Telegráfico", "10m", "Repaso +1 FH UD05: 5m esquema + test", "Recordar índice sin mirar + 10 preguntas test trampa.", true),
+        t("k4", "micro", "ISO", "📝 +1 Test + Tarjetas", "15m", "Repaso +1 ISO UT01: tarjetas discriminación + test", "Comandos grub-install/bcdedit y diferencias V/F de autoevaluación.", true),
+        t("k5", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD01: Sistemas de almacenamiento y modelos", "Lectura comprensiva del PDF resumen (ficheros, ANSI-SPARC, NoSQL) y esquema visual en sucio.", true)
       ]
     },
     {
       date: "2026-12-13", label: "Dom 13 dic", badges: ["Finde", "⚠️ Tareas lunes"],
       tasks: [
-        t("k6", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repaso +1 GBD UD01 sin mirar", "Volcar en folio tipos de organización de ficheros y niveles ANSI-SPARC."),
-        t("k7", "micro", "FH", "📝 Mini-test", "10m", "Mini-test rápido de FH UD05", "10 preguntas de comprobación sobre PRL y RAEE."),
+        t("k6", "micro", "GBD", "📝 +1 Test + Telegráfico", "15m", "Repaso +1 GBD UD01: 5m esquema + test V/F", "5 min esquema telegráfico de ficheros y ANSI-SPARC + 10 preguntas trampa."),
+        t("k7", "micro", "FH", "📝 Mini-test trampa", "10m", "Mini-test rápido de FH UD05", "10 preguntas tipo examen sobre RD 486/1997, ESD y RAEE."),
         t("k8", "tarde", "DIG", "📖 Día 0 · Leer PDF", "30m", "DIG UD01: Entornos IT/OT y THD", "Lectura del resumen PDF (IoT, Big Data, Cloud, RPA, Blockchain)."),
-        t("k9", "tarde", "FH", "📖 Día 0 · Leer PDF", "1h 30m", "FH UD01 (Parte 1): Von Neumann, CPU y buses", "Leer apartados 1 a 4 del PDF resumen y esquematizar registros.")
+        t("k9", "tarde", "FH", "📖 Día 0 · Leer PDF", "1h 30m", "FH UD01 (Parte 1): Von Neumann, CPU y buses", "Leer apartados 1–4 del PDF y dibujar en papel los registros de UC y UAL.")
       ]
     },
     {
       date: "2026-12-14", label: "Lun 14 dic", badges: ["⚠️ Límite tareas"],
       tasks: [
-        t("k10", "micro", "ISO", "📝 +3 Repaso", "12m", "Repaso +3 ISO UT01 + test rápido", "Revisar fallos del sábado en núcleos y GRUB."),
-        t("k11", "micro", "DIG", "🧠 +1 Blurting", "10m", "Repaso +1 DIG UD01", "Diferencias IT/OT y ejemplos de cada THD."),
-        t("k12", "tarde", "FH", "📖 Día 0 · Leer PDF", "2h", "FH UD01 (Parte 2): Placa base, caché y POST", "Completar lectura del PDF (sockets, RAM, pitidos BIOS) + verificar subidas plataforma.")
+        t("k10", "micro", "ISO", "📝 +3 Test + Comandos", "12m", "Repaso +3 ISO UT01: test + comandos papel", "Escribir de memoria grub-install y bcdedit + 10 preguntas nuevas."),
+        t("k11", "micro", "DIG", "📝 +1 Test trampa", "10m", "Repaso +1 DIG UD01: test rápido", "5 min telegráfico IT/OT + 10 preguntas tipo test."),
+        t("k12", "tarde", "FH", "📖 Día 0 · Leer PDF", "2h", "FH UD01 (Parte 2): Placa base, caché y POST", "Completar PDF resumen (sockets, RAM, pitidos BIOS) y verificar subidas en plataforma.")
       ]
     },
     {
       date: "2026-12-15", label: "Mar 15 dic", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k13", "micro", "GBD", "📝 +3 Repaso", "12m", "Repaso +3 GBD UD01", "Repasar puntos flojos del domingo."),
-        t("k14", "micro", "FH", "🧠 +1 Blurting", "12m", "Repaso +1 FH UD01 completo", "Esquema rápido de placa base, buses y secuencia POST."),
+        t("k13", "micro", "GBD", "📝 +3 Test trampa", "12m", "Repaso +3 GBD UD01: batería test V/F", "Centrado en organizaciones secuencial, indexada (overflow) y hashing."),
+        t("k14", "micro", "FH", "📝 +1 Test + Esquema", "12m", "Repaso +1 FH UD01: esquema rápido + test", "5 min dibujar buses/POST sin mirar + 10 preguntas test."),
         t("k15", "tarde", "SOS", "📖 Día 0 · Leer PDF", "1h", "SOS UD01: ODS, criterios ASG y EINF", "Lectura completa del resumen PDF de Sostenibilidad.")
       ]
     },
     {
       date: "2026-12-16", label: "Mié 16 dic", badges: ["⚠️ Límite IPE UD01"],
       tasks: [
-        t("k16", "micro", "SOS", "🧠 +1 Blurting", "10m", "Repaso +1 SOS UD01", "ODS, dimensiones ASG y grupos de interés."),
-        t("k17", "micro", "DIG", "📝 +3 Repaso", "10m", "Repaso +3 DIG UD01 + mini-test", "Test rápido de 10 preguntas."),
-        t("k18", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT02: Paquetes apt/dpkg, RPM y repositorios", "Leer resumen PDF de software libre/propietario y comandos Ubuntu.")
+        t("k16", "micro", "SOS", "📝 +1 Test trampa", "10m", "Repaso +1 SOS UD01: test rápido", "5 min telegráfico ASG/ODS + 10 preguntas test."),
+        t("k17", "micro", "DIG", "📝 +3 Test trampa", "10m", "Repaso +3 DIG UD01: test de discriminación", "Diferenciar cada THD (RPA vs IA, Edge vs Fog, etc.)."),
+        t("k18", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT02: Paquetes apt/dpkg, RPM y repositorios", "Leer PDF resumen y anotar sintaxis exacta de dpkg, apt, tar y sources.list.")
       ]
     },
     {
       date: "2026-12-17", label: "Jue 17 dic", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k19", "micro", "ISO", "🧠 +1 Blurting", "12m", "Repaso +1 ISO UT02", "Comandos dpkg, apt, tar y /etc/apt/sources.list."),
-        t("k20", "micro", "FH", "⚡ +7 Rápido", "10m", "Repaso +7 FH UD05", "Barrido rápido del esquema de 1 carilla."),
-        t("k21", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD01 (Parte 1): Conceptos PRL y factores de riesgo", "Leer primera mitad del PDF resumen de PRL.")
+        t("k19", "micro", "ISO", "📝 +1 Test + Comandos", "12m", "Repaso +1 ISO UT02: comandos papel + test", "Escribir opciones clave de tar, dpkg y apt sin mirar + test V/F."),
+        t("k20", "micro", "FH", "⚡ +7 Test rápido", "10m", "Repaso +7 FH UD05: barrido + test", "Repaso final del esquema de 1 carilla + 5 preguntas clave."),
+        t("k21", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD01 (Parte 1): Conceptos PRL y riesgos", "Leer primera mitad del PDF resumen de PRL.")
       ]
     },
     {
       date: "2026-12-18", label: "Vie 18 dic", badges: [],
       tasks: [
-        t("k22", "micro", "ISO", "⚡ +7 Rápido", "10m", "Repaso +7 ISO UT01", "Flashcards clave de arranque y licencias."),
-        t("k23", "micro", "IPE", "🧠 +1 Blurting", "12m", "Repaso +1 IPE UD01 (Parte 1)", "Diferencia accidente trabajo vs enfermedad profesional."),
-        t("k24", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD02 (Parte 1): Diagramas Entidad-Relación", "Entidades fuertes/débiles, cardinalidades y jerarquías.")
+        t("k22", "micro", "ISO", "⚡ +7 Test rápido", "10m", "Repaso +7 ISO UT01: tarjetas trampa", "Barrido de licencias, núcleos y gestores de arranque."),
+        t("k23", "micro", "IPE", "📝 +1 Test trampa", "12m", "Repaso +1 IPE UD01 (Parte 1): test V/F", "Accidente trabajo vs enfermedad profesional y límites RD 486/1997."),
+        t("k24", "tarde", "GBD", "✍️ Día 0 + Papel", "2h", "GBD UD02 (Parte 1): Diagramas E/R en papel", "Leer E/R y resolver 1 enunciado dibujando entidades, cardinalidades y jerarquías a mano.")
       ]
     },
     {
       date: "2026-12-19", label: "Sáb 19 dic", badges: ["Finde"],
       tasks: [
-        t("k25", "micro", "GBD", "⚡ +7 Rápido", "10m", "Repaso +7 GBD UD01", "Barrido de almacenamiento y ANSI-SPARC."),
-        t("k26", "micro", "GBD", "🧠 +1 Blurting", "12m", "Repaso +1 GBD UD02 (Parte 1)", "Reglas de cardinalidad y claves."),
-        t("k27", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD01 (Parte 2): Gestión PRL, EPI y emergencias", "Comité Seguridad y Salud, señalización y protocolo PAS."),
+        t("k25", "micro", "GBD", "⚡ +7 Test rápido", "10m", "Repaso +7 GBD UD01: test de cierre", "10 preguntas mezcladas de ficheros, ANSI-SPARC y NoSQL."),
+        t("k26", "micro", "GBD", "📝 +1 Test + Reglas", "12m", "Repaso +1 GBD UD02 (E/R): test de cardinalidades", "Identificar entidades débiles, atributos derivados y participación."),
+        t("k27", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD01 (Parte 2): Gestión PRL, EPI y PAS", "Comité Seguridad y Salud, modalidades preventivas y señalización."),
         t("k28", "tarde", "ISO", "📖 Día 0 · Leer PDF", "1h", "ISO UT03 (Parte 1): Registro Windows y arranque", "msconfig, bcdedit, GRUB2 y las 5 claves raíz del Registro.")
       ]
     },
     {
       date: "2026-12-20", label: "Dom 20 dic", badges: ["Finde"],
       tasks: [
-        t("k29", "micro", "ISO", "📝 +3 Repaso", "12m", "Repaso +3 ISO UT02", "Paquetes y controladores."),
-        t("k30", "micro", "IPE", "🧠 +1 Blurting", "10m", "Repaso +1 IPE UD01 completo", "Modalidades preventivas y señales."),
-        t("k31", "tarde", "ISO", "📖 Día 0 · Leer PDF", "45m", "ISO UT03 (Parte 2): Servicios, cron y logs", "systemctl, services.msc, crontab y /var/log."),
-        t("k32", "tarde", "GBD", "📖 Día 0 · Leer PDF", "1h 15m", "GBD UD02 (Parte 2): Paso a tablas y Normalización", "Transformación E/R a relacional y 1FN, 2FN, 3FN.")
+        t("k29", "micro", "ISO", "📝 +3 Test trampa", "12m", "Repaso +3 ISO UT02: test paquetes y drivers", "Preguntas trampa sobre tar, compilación y controladores."),
+        t("k30", "micro", "IPE", "📝 +1 Test trampa", "10m", "Repaso +1 IPE UD01 completo: test PRL", "Modalidades preventivas según plantilla y señales."),
+        t("k31", "tarde", "ISO", "📖 Día 0 · Leer PDF", "45m", "ISO UT03 (Parte 2): Servicios, cron y logs", "systemctl, services.msc, sintaxis crontab y rutas /var/log."),
+        t("k32", "tarde", "GBD", "✍️ Día 0 + Papel", "1h 15m", "GBD UD02 (Parte 2): Paso a tablas y 1FN–3FN", "Transformar en papel un E/R a tablas y normalizar hasta 3FN.")
       ]
     },
     {
       date: "2026-12-21", label: "Lun 21 dic", badges: [],
       tasks: [
-        t("k33", "micro", "FH", "⚡ +7 Rápido", "12m", "Repaso +7 FH UD01", "Von Neumann, registros CPU y pitidos POST."),
-        t("k34", "micro", "GBD", "🧠 +1 Blurting", "12m", "Repaso +1 GBD UD02 (Paso a tablas)", "Reglas de relaciones N:M, 1:N y 1:1."),
+        t("k33", "micro", "FH", "⚡ +7 Test rápido", "12m", "Repaso +7 FH UD01: test Von Neumann y POST", "Registros CPU, buses y códigos de pitidos."),
+        t("k34", "micro", "GBD", "✍️ +1 Papel + Test", "12m", "Repaso +1 GBD UD02: reglas paso a tablas", "Resolver mini-ejercicio en papel de relación N:M y 1:1 + test."),
         t("k35", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT04: Usuarios, grupos, permisos y perfiles", "lusrmgr.msc, net user, /etc/passwd, /etc/shadow, useradd y UAC.")
       ]
     },
     {
       date: "2026-12-22", label: "Mar 22 dic", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k36", "micro", "SOS", "⚡ +7 Rápido", "10m", "Repaso +7 SOS UD01", "ODS y criterios ASG."),
-        t("k37", "micro", "ISO", "🧠 +1 Blurting", "12m", "Repaso +1 ISO UT04", "Campos de /etc/passwd y grupos predeterminados Windows."),
+        t("k36", "micro", "SOS", "⚡ +7 Test rápido", "10m", "Repaso +7 SOS UD01: test rápido", "10 preguntas tipo examen oficial."),
+        t("k37", "micro", "ISO", "📝 +1 Test + Comandos", "12m", "Repaso +1 ISO UT04: test + comandos usuarios", "Campos de /etc/passwd y opciones de useradd/usermod."),
         t("k38", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD02 (Parte 1): Contratos y jornada laboral", "Tipos de contratos, periodo de prueba y descansos.")
       ]
     },
     {
       date: "2026-12-23", label: "Mié 23 dic", badges: [],
       tasks: [
-        t("k39", "micro", "GBD", "📝 +3 Repaso", "12m", "Repaso +3 GBD UD02", "Ejercicio corto de paso a tablas en papel."),
-        t("k40", "micro", "IPE", "🧠 +1 Blurting", "10m", "Repaso +1 IPE UD02 (Parte 1)", "Contratos formativos, indefinidos y temporales."),
+        t("k39", "micro", "GBD", "✍️ +3 Papel rápido", "12m", "Repaso +3 GBD UD02: mini-paso a tablas en papel", "Practicar propagación de claves ajenas sin mirar apuntes."),
+        t("k40", "micro", "IPE", "📝 +1 Test trampa", "10m", "Repaso +1 IPE UD02 (Parte 1): test contratos", "Plazos de preaviso, duración y periodo de prueba."),
         t("k41", "tarde", "ISO", "📖 Día 0 · Leer PDF", "2h", "ISO UT05: Sistemas de archivos, permisos y cuotas", "ext4/NTFS, fstab, chmod, chown, umask y ACL.")
       ]
     },
     {
-      date: "2026-12-24", label: "Jue 24 dic", badges: ["🎄 Viaje Nochebuena · Portátil"],
+      date: "2026-12-24", label: "Jue 24 dic", badges: ["🎄 Viaje Nochebuena · Móvil"],
       tasks: [
-        t("k42", "micro", "ISO", "🧠 +1 Blurting", "15m", "Repaso +1 ISO UT05 (oral/notas móvil)", "Permisos octales/simbólicos y montaje fstab."),
+        t("k42", "micro", "ISO", "📝 +1 Test móvil", "15m", "Repaso +1 ISO UT05: test permisos y fstab", "Cálculo octal chmod/umask y campos de /etc/fstab desde el móvil."),
         t("k43", "tarde", "IPE", "📖 Día 0 · Leer PDF", "1h", "IPE UD02 (Parte 2): Nóminas, despidos y Seg. Social", "Lectura ligera en tablet/móvil de nóminas y prestaciones.")
       ]
     },
     {
       date: "2026-12-25", label: "Vie 25 dic", badges: ["🎄 Navidad · Ligero"],
       tasks: [
-        t("k44", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso +1 IPE UD02 (Parte 2)", "Tipos de despido e indemnizaciones."),
-        t("k45", "tarde", "DIG", "📝 Mini-test", "30m", "Batería de tests DIG UD01 + SOS UD01", "Repaso ligero desde el móvil.")
+        t("k44", "micro", "IPE", "📝 +1 Test móvil", "15m", "Repaso +1 IPE UD02 (Parte 2): test despidos", "Indemnizaciones (20 vs 33 días) y prestaciones Seg. Social."),
+        t("k45", "tarde", "DIG", "📝 Test rápido móvil", "30m", "Batería de tests DIG UD01 + SOS UD01", "20 preguntas tipo examen desde el móvil.")
       ]
     },
     {
       date: "2026-12-26", label: "Sáb 26 dic", badges: ["🎄 Viaje · Vuelta"],
       tasks: [
-        t("k46", "micro", "ISO", "📝 +3 Repaso", "15m", "Repaso +3 ISO UT05", "Comandos de permisos y cuotas."),
-        t("k47", "tarde", "ISO", "⚡ +7 Rápido", "45m", "Repaso +7 ISO UT03 y UT04", "Comandos de usuarios y servicios.")
+        t("k46", "micro", "ISO", "📝 +3 Test móvil", "15m", "Repaso +3 ISO UT05: test permisos y cuotas", "Preguntas trampa sobre setfacl/getfacl y cuotas."),
+        t("k47", "tarde", "ISO", "⚡ +7 Test rápido", "45m", "Repaso +7 ISO UT03 y UT04: batería test", "Comandos de Registro, cron, usuarios y perfiles.")
       ]
     },
     {
       date: "2026-12-27", label: "Dom 27 dic", badges: ["Finde"],
       tasks: [
-        t("k48", "micro", "GBD", "⚡ +7 Rápido", "15m", "Repaso +7 GBD UD02", "Repaso de normalización 1FN–3FN."),
-        t("k49", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD03 (Parte 1): SQL DDL, tipos de datos y claves", "CREATE DATABASE/TABLE, PRIMARY KEY, FOREIGN KEY y restricciones.")
+        t("k48", "micro", "GBD", "⚡ +7 Test rápido", "15m", "Repaso +7 GBD UD02: test normalización", "Identificar dependencias funcionales y formas normales."),
+        t("k49", "tarde", "GBD", "✍️ Día 0 + Papel", "2h", "GBD UD03 (Parte 1): SQL DDL y claves en papel", "Leer PDF y escribir a mano CREATE TABLE con PK, FK y restricciones.")
       ]
     },
     {
       date: "2026-12-28", label: "Lun 28 dic", badges: [],
       tasks: [
-        t("k50", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repaso +1 GBD UD03 (Parte 1)", "Escribir de memoria sintaxis CREATE TABLE con FK."),
+        t("k50", "micro", "GBD", "✍️ +1 Papel + Test", "15m", "Repaso +1 GBD UD03 (Parte 1): sintaxis DDL", "Escribir 1 CREATE TABLE con FK en papel + 5 preguntas test."),
         t("k51", "tarde", "GBD", "📖 Día 0 · Leer PDF", "2h", "GBD UD03 (Parte 2): ON DELETE/UPDATE, vistas y motores", "InnoDB vs MyISAM, ALTER TABLE, CREATE VIEW y GRANT/REVOKE.")
       ]
     },
     {
       date: "2026-12-29", label: "Mar 29 dic", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k52", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repaso +1 GBD UD03 (Parte 2)", "Reglas CASCADE/RESTRICT/SET NULL y motores MySQL."),
-        t("k53", "tarde", "IPE", "⚡ +7 Rápido", "1h", "Repaso +7 IPE UD01 y UD02 completo", "Esquema general de plazos, contratos y PRL.")
+        t("k52", "micro", "GBD", "📝 +1 Test trampa", "15m", "Repaso +1 GBD UD03 (Parte 2): test motores y vistas", "CASCADE/RESTRICT/SET NULL y diferencias InnoDB vs MyISAM."),
+        t("k53", "tarde", "IPE", "⚡ +7 Test + Supuesto", "1h", "Repaso +7 IPE UD01 y UD02: test + supuesto", "15 preguntas test + 1 cálculo rápido de indemnización/nómina.")
       ]
     },
     {
       date: "2026-12-30", label: "Mié 30 dic", badges: [],
       tasks: [
-        t("k54", "micro", "ISO", "⚡ +7 Rápido", "15m", "Repaso +7 ISO UT05", "Repaso final de permisos y sistemas de archivos."),
-        t("k55", "tarde", "EXAM", "📝 Test global", "2h", "Test global de cierre de diciembre (14 unidades)", "Detectar los 3 temas con más fallos para reforzar en enero.")
+        t("k54", "micro", "ISO", "⚡ +7 Test rápido", "15m", "Repaso +7 ISO UT05: test sistemas de archivos", "Permisos especiales (SUID, SGID, Sticky bit) y fstab."),
+        t("k55", "tarde", "EXAM", "📝 Test global", "2h", "Test global de diciembre (60 preguntas · 14 unidades)", "Detectar los 3 temas con más fallos para reforzar en enero.")
       ]
     },
     {
       date: "2026-12-31", label: "Jue 31 dic", badges: ["🏋️ Gym · Nochevieja"],
       tasks: [
-        t("k56", "micro", "GBD", "📝 +3 Repaso", "20m", "Repaso +3 GBD UD03 completo", "Repasar sintaxis SQL DDL y vistas."),
-        t("k57", "tarde", "FH", "🧠 Feynman", "1h", "Repaso de los 3 puntos más flojos del test global", "Sesión ligera antes de Nochevieja.")
+        t("k56", "micro", "GBD", "📝 +3 Test trampa", "20m", "Repaso +3 GBD UD03 completo: test SQL DDL", "Preguntas trampa de autoevaluación de Diseño Físico."),
+        t("k57", "tarde", "FH", "✍️ Refuerzo fallos", "1h", "Repasar los 3 puntos más flojos del test global", "Sesión ligera antes de Nochevieja.")
       ]
     },
     {
       date: "2027-01-01", label: "Vie 1 ene", badges: ["🎉 Año Nuevo · Ligero"],
       tasks: [
-        t("k58", "tarde", "DIG", "📝 Mini-test", "30m", "Flashcards libres de los módulos que prefieras", "Día flexible de descanso.")
+        t("k58", "tarde", "DIG", "📝 Test móvil libre", "30m", "Tarjetas de discriminación libres en el móvil", "Día flexible de descanso.")
       ]
     },
     {
       date: "2027-01-02", label: "Sáb 2 ene", badges: ["Finde"],
       tasks: [
-        t("k59", "micro", "GBD", "⚡ +7 Rápido", "15m", "Repaso +7 GBD UD03", "Comprobar retención de SQL DDL."),
-        t("k60", "tarde", "GBD", "📝 Práctica papel", "2h", "Ejercicios de examen GBD: E/R + Paso a tablas", "Resolver 2 supuestos completos en papel sin mirar apuntes.")
+        t("k59", "micro", "GBD", "⚡ +7 Test rápido", "15m", "Repaso +7 GBD UD03: test cierre", "Comprobar retención de SQL DDL y motores."),
+        t("k60", "tarde", "GBD", "✍️ Práctica papel", "2h", "Desarrollo en papel GBD: E/R + Paso a tablas", "Resolver 2 supuestos completos a mano sin mirar apuntes.")
       ]
     },
     {
       date: "2027-01-03", label: "Dom 3 ene", badges: ["Finde"],
       tasks: [
-        t("k61", "micro", "FH", "📝 Mini-test", "15m", "Flashcards FH UD01 + UD05", "Repaso de registros CPU y pitidos POST."),
-        t("k62", "tarde", "GBD", "📝 Práctica papel", "2h", "Ejercicios de examen GBD: Normalización + DDL SQL", "Escribir tablas CREATE TABLE en papel a partir de un esquema relacional.")
+        t("k61", "micro", "FH", "📝 Test trampa", "15m", "Batería test FH UD01 + UD05", "Registros CPU, buses, POST y normas PRL."),
+        t("k62", "tarde", "GBD", "✍️ Práctica papel", "2h", "Desarrollo en papel GBD: Normalización + DDL SQL", "Escribir tablas CREATE TABLE en papel a partir de un esquema relacional.")
       ]
     },
     {
       date: "2027-01-04", label: "Lun 4 ene", badges: [],
       tasks: [
-        t("k63", "micro", "ISO", "📝 Mini-test", "15m", "Flashcards comandos ISO UT01–UT03", "grub-install, bcdedit, systemctl, crontab."),
-        t("k64", "tarde", "ISO", "📝 Práctica papel", "2h", "Batería de comandos Linux y Windows (UT01–UT05)", "Escribir comandos de usuarios, permisos, montaje y arranque en papel.")
+        t("k63", "micro", "ISO", "📝 Test comandos", "15m", "Test discriminación comandos ISO UT01–UT03", "grub-install, bcdedit, systemctl, crontab."),
+        t("k64", "tarde", "ISO", "✍️ Práctica papel", "2h", "Desarrollo en papel ISO: Comandos + Planificación", "Escribir comandos en papel y resolver ejercicios FIFO/SJF/Round-Robin.")
       ]
     },
     {
       date: "2027-01-05", label: "Mar 5 ene", badges: ["👑 Reyes · Descanso"],
       tasks: [
-        t("k65", "micro", "DIG", "📝 Mini-test", "10m", "Opcional: 10 flashcards en el móvil", "Día libre por Reyes.")
+        t("k65", "micro", "DIG", "📝 Test móvil", "10m", "Opcional: 10 preguntas test en el móvil", "Día libre por Reyes.")
       ]
     },
     {
       date: "2027-01-06", label: "Mié 6 ene", badges: ["👑 Reyes · Descanso"],
       tasks: [
-        t("k66", "micro", "SOS", "📝 Mini-test", "10m", "Opcional: 10 flashcards en el móvil", "Día libre por Reyes.")
+        t("k66", "micro", "SOS", "📝 Test móvil", "10m", "Opcional: 10 preguntas test en el móvil", "Día libre por Reyes.")
       ]
     },
     {
       date: "2027-01-07", label: "Jue 7 ene", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k67", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso rápido IPE UD01 (PRL)", "Modalidades preventivas y señales."),
-        t("k68", "tarde", "FH", "📝 Repaso profundo", "1h", "Repaso profundo FH UD01 (Von Neumann y memorias)", "Esquemas de ciclos de instrucción, caché y buses.")
+        t("k67", "micro", "IPE", "📝 Test trampa", "15m", "Batería test IPE UD01 (PRL)", "Modalidades preventivas, plazos y señales."),
+        t("k68", "tarde", "FH", "✍️ Esquema + Test", "1h", "FH UD01: Dibujar ciclo de instrucción y memorias + test", "Practicar esquema Von Neumann en papel + 15 preguntas test.")
       ]
     },
     {
       date: "2027-01-08", label: "Vie 8 ene", badges: [],
       tasks: [
-        t("k69", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso rápido IPE UD02 (Laboral)", "Contratos, jornada y despidos."),
-        t("k70", "tarde", "FH", "📝 Repaso profundo", "2h", "FH UD01 + UD05: Placa base, POST y PRL hardware", "Tests y preguntas de desarrollo en papel.")
+        t("k69", "micro", "IPE", "📝 Test trampa", "15m", "Batería test IPE UD02 (Laboral)", "Contratos, jornada y despidos."),
+        t("k70", "tarde", "FH", "✍️ Práctica papel", "2h", "FH UD01 + UD05: Test completo + preguntas desarrollo", "Resolver preguntas cortas de placa base, POST y RAEE en papel.")
       ]
     },
     {
       date: "2027-01-09", label: "Sáb 9 ene", badges: ["Finde"],
       tasks: [
-        t("k71", "micro", "DIG", "📝 Mini-test", "15m", "Test mezclado DIG UD01 + SOS UD01", "20 preguntas tipo examen."),
-        t("k72", "tarde", "ISO", "📝 Repaso profundo", "2h", "ISO UT01 a UT03: Núcleos, procesos, paquetes y Registro", "Resolver ejercicios de planificación FIFO/Round-Robin y comandos.")
+        t("k71", "micro", "DIG", "📝 Test trampa", "15m", "Test mezclado DIG UD01 + SOS UD01", "20 preguntas tipo examen oficial."),
+        t("k72", "tarde", "ISO", "✍️ Práctica papel", "2h", "ISO UT01 a UT03: Test + supuestos arranque/cron", "Escribir entradas de crontab y comandos de arranque en papel.")
       ]
     },
     {
       date: "2027-01-10", label: "Dom 10 ene", badges: ["Finde"],
       tasks: [
-        t("k73", "micro", "GBD", "📝 Mini-test", "15m", "Test teórico GBD UD01 + UD03 (motores/ACID)", "Preguntas tipo test de ficheros e InnoDB/MyISAM."),
-        t("k74", "tarde", "ISO", "📝 Repaso profundo", "2h", "ISO UT04 y UT05: Usuarios, permisos, ACL y cuotas", "Preparar ejercicios tipo tarea para la entrega del 26 ene.")
+        t("k73", "micro", "GBD", "📝 Test trampa", "15m", "Test teórico GBD UD01 + UD03 (motores/ACID)", "Preguntas trampa de ficheros, ANSI-SPARC e InnoDB/MyISAM."),
+        t("k74", "tarde", "ISO", "✍️ Práctica papel", "2h", "ISO UT04 y UT05: Usuarios, permisos, chmod y fstab", "Resolver en papel supuestos de permisos octales/ACL y líneas de montaje.")
       ]
     },
     {
       date: "2027-01-11", label: "Lun 11 ene", badges: [],
       tasks: [
-        t("k75", "micro", "FH", "🧠 +1 Blurting", "15m", "Esquema rápido FH UD05", "Repaso sin mirar."),
+        t("k75", "micro", "FH", "📝 Test trampa", "15m", "Test rápido FH UD05", "15 preguntas de prevención y residuos."),
         t("k76", "tarde", "GBD", "📤 Entrega tarea", "2h", "Avanzar tarea obligatoria GBD UD03 (límite 18 ene)", "Redactar scripts SQL DDL y capturas.")
       ]
     },
     {
       date: "2027-01-12", label: "Mar 12 ene", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k77", "micro", "ISO", "📝 Mini-test", "15m", "Flashcards ISO UT04–UT05", "Comandos useradd, usermod, chmod, fstab."),
+        t("k77", "micro", "ISO", "📝 Test comandos", "15m", "Test discriminación ISO UT04–UT05", "useradd, usermod, chmod, chown, fstab."),
         t("k78", "tarde", "IPE", "📤 Entrega tarea", "1h", "Avanzar tarea obligatoria IPE UD02 (límite 20 ene)", "Supuestos de contratos y nómina.")
       ]
     },
     {
       date: "2027-01-13", label: "Mié 13 ene", badges: [],
       tasks: [
-        t("k79", "micro", "DIG", "📝 Mini-test", "15m", "Test rápido DIG UD01", "10 preguntas tipo examen."),
+        t("k79", "micro", "DIG", "📝 Test rápido", "15m", "Test DIG UD01", "10 preguntas tipo examen."),
         t("k80", "tarde", "GBD", "📤 Entrega tarea", "2h", "Rematar y revisar tarea GBD UD03", "Dejar lista para subir antes del lunes 18.")
       ]
     },
     {
       date: "2027-01-14", label: "Jue 14 ene", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k81", "micro", "SOS", "📝 Mini-test", "15m", "Test rápido SOS UD01", "10 preguntas tipo examen."),
+        t("k81", "micro", "SOS", "📝 Test rápido", "15m", "Test SOS UD01", "10 preguntas tipo examen."),
         t("k82", "tarde", "IPE", "📤 Entrega tarea", "1h", "Rematar tarea IPE UD02", "Dejar lista para entregar.")
       ]
     },
     {
       date: "2027-01-15", label: "Vie 15 ene", badges: [],
       tasks: [
-        t("k83", "micro", "FH", "📝 Mini-test", "15m", "Test completo FH UD01 + UD05", "Comprobar fallos."),
+        t("k83", "micro", "FH", "📝 Test completo", "15m", "Test FH UD01 + UD05", "20 preguntas con trampas."),
         t("k84", "tarde", "ISO", "📤 Entrega tarea", "2h", "Avanzar tareas ISO UT04 y UT05 (límite 26 ene)", "Prácticas de usuarios, grupos y permisos.")
       ]
     },
     {
       date: "2027-01-16", label: "Sáb 16 ene", badges: ["Finde"],
       tasks: [
-        t("k85", "micro", "IPE", "🧠 +1 Blurting", "15m", "Repaso rápido plazos y derechos IPE", "Sin mirar apuntes."),
-        t("k86", "tarde", "GBD", "📝 Repaso profundo", "2h", "Supuesto global GBD (UD01 + UD02 + UD03)", "De enunciado a E/R, paso a tablas, 3FN y SQL DDL.")
+        t("k85", "micro", "IPE", "📝 Test trampa", "15m", "Test plazos y derechos IPE", "15 preguntas tipo test."),
+        t("k86", "tarde", "GBD", "✍️ Práctica papel", "2h", "Supuesto global en papel GBD (UD01 + UD02 + UD03)", "De enunciado a E/R, paso a tablas, 3FN y SQL DDL a mano.")
       ]
     },
     {
@@ -930,98 +917,98 @@ function buildInitialDays() {
       date: "2027-01-18", label: "Lun 18 ene", badges: ["⚠️ Límite GBD UD03"],
       tasks: [
         t("k89", "micro", "IPE", "📤 Entrega tarea", "15m", "Revisar tarea IPE UD02 (vence miércoles 20)", "Comprobar formato y cálculos."),
-        t("k90", "tarde", "ISO", "📝 Repaso profundo", "2h", "Repaso integral ISO (UT01 a UT05) + comandos", "Batería completa de comandos y preguntas tipo test.")
+        t("k90", "tarde", "ISO", "✍️ Práctica papel", "2h", "Batería test + escritura de comandos ISO (UT01–UT05)", "Simular parte tipo test y parte de comandos en papel.")
       ]
     },
     {
       date: "2027-01-19", label: "Mar 19 ene", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k91", "micro", "DIG", "📝 Mini-test", "15m", "Test DIG UD01 + SOS UD01", "Repaso rápido."),
-        t("k92", "tarde", "FH", "📝 Repaso profundo", "1h", "Repaso esquemas FH UD01 y UD05", "Foco en buses, registros y diagnóstico POST.")
+        t("k91", "micro", "DIG", "📝 Test rápido", "15m", "Test DIG UD01 + SOS UD01", "20 preguntas tipo examen."),
+        t("k92", "tarde", "FH", "✍️ Esquema + Test", "1h", "Repaso esquemas FH UD01 y UD05 + test", "Foco en buses, registros y diagnóstico POST.")
       ]
     },
     {
       date: "2027-01-20", label: "Mié 20 ene", badges: ["⚠️ Límite IPE UD02"],
       tasks: [
-        t("k93", "micro", "GBD", "📝 Mini-test", "15m", "Test rápido SQL DDL y restricciones", "InnoDB, claves ajenas y vistas."),
+        t("k93", "micro", "GBD", "📝 Test trampa", "15m", "Test SQL DDL y restricciones", "InnoDB, claves ajenas y vistas."),
         t("k94", "tarde", "ISO", "📤 Entrega tarea", "2h", "Cerrar y subir tareas ISO UT04 y UT05", "Dejar entregadas antes de viajar el viernes.")
       ]
     },
     {
       date: "2027-01-21", label: "Jue 21 ene", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k95", "micro", "IPE", "📝 Mini-test", "15m", "Test IPE UD01 + UD02", "Repaso de contratos y PRL."),
-        t("k96", "tarde", "GBD", "📝 Repaso profundo", "1h", "Repaso fallos habituales en E/R y paso a tablas", "Preparación para simulacro.")
+        t("k95", "micro", "IPE", "📝 Test trampa", "15m", "Test IPE UD01 + UD02", "Repaso de contratos y PRL."),
+        t("k96", "tarde", "GBD", "✍️ Práctica papel", "1h", "Repaso fallos habituales en E/R y paso a tablas", "Preparación para simulacro.")
       ]
     },
     {
       date: "2027-01-22", label: "Vie 22 ene", badges: [],
       tasks: [
-        t("k97", "micro", "ISO", "📝 Mini-test", "15m", "Flashcards comandos ISO", "En el móvil."),
-        t("k98", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro ISO en papel (sin apuntes)", "Cronometrado 1h 30m + 30m corrección.")
+        t("k97", "micro", "ISO", "📝 Test móvil", "15m", "Tarjetas discriminación comandos ISO", "En el móvil."),
+        t("k98", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro ISO (Test + comandos en papel)", "Cronometrado 1h 30m + 30m corrección.")
       ]
     },
     {
       date: "2027-01-23", label: "Sáb 23 ene", badges: ["Finde"],
       tasks: [
-        t("k99", "micro", "DIG", "📝 Mini-test", "15m", "Test DIG + SOS", "20 preguntas."),
-        t("k100", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro Fundamentos de Hardware en papel", "Cronometrado + revisión de fallos.")
+        t("k99", "micro", "DIG", "📝 Test rápido", "15m", "Test DIG + SOS", "20 preguntas."),
+        t("k100", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro Fundamentos de Hardware (Test + desarrollo)", "Cronometrado + revisión de fallos.")
       ]
     },
     {
       date: "2027-01-24", label: "Dom 24 ene", badges: ["Finde"],
       tasks: [
-        t("k101", "micro", "IPE", "📝 Mini-test", "15m", "Flashcards IPE", "Repaso rápido."),
-        t("k102", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro Bases de Datos en papel (E/R + SQL)", "Cronometrado + revisión de sintaxis.")
+        t("k101", "micro", "IPE", "📝 Test rápido", "15m", "Tarjetas discriminación IPE", "Repaso rápido."),
+        t("k102", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro Bases de Datos (Test + E/R + SQL en papel)", "Cronometrado + revisión de sintaxis.")
       ]
     },
     {
       date: "2027-01-25", label: "Lun 25 ene", badges: ["Cuenta atrás -7 días"],
       tasks: [
-        t("k103", "micro", "ISO", "🧠 +1 Blurting", "15m", "Repasar fallos del simulacro de ISO", "Solo lo que fallaste."),
-        t("k104", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro IPE I + tests finales DIG y SOS", "Cerrar simulacros de los 6 módulos.")
+        t("k103", "micro", "ISO", "📝 Repaso fallos", "15m", "Revisar preguntas falladas del simulacro ISO", "Solo lo que fallaste."),
+        t("k104", "tarde", "EXAM", "🎯 Simulacro", "2h", "Simulacro IPE I + tests oficiales DIG y SOS", "Cerrar simulacros de los 6 módulos.")
       ]
     },
     {
       date: "2027-01-26", label: "Mar 26 ene", badges: ["⚠️ Límite ISO UT04-05", "🏋️ Gym"],
       tasks: [
-        t("k105", "micro", "FH", "🧠 +1 Blurting", "15m", "Repasar fallos del simulacro de FH", "Solo lo que fallaste."),
-        t("k106", "tarde", "GBD", "📝 Repaso final", "1h", "Repaso esquemas GBD UD01–UD03", "Paso a tablas y comandos DDL.")
+        t("k105", "micro", "FH", "📝 Repaso fallos", "15m", "Revisar preguntas falladas del simulacro FH", "Solo lo que fallaste."),
+        t("k106", "tarde", "GBD", "✍️ Esquema + Papel", "1h", "Repaso final esquemas GBD UD01–UD03", "Reglas paso a tablas y sintaxis DDL.")
       ]
     },
     {
       date: "2027-01-27", label: "Mié 27 ene", badges: ["Cuenta atrás -5 días"],
       tasks: [
-        t("k107", "micro", "GBD", "🧠 +1 Blurting", "15m", "Repasar fallos del simulacro de GBD", "Restricciones FK y normalización."),
-        t("k108", "tarde", "FH", "📝 Repaso final", "2h", "Repaso final completo Fundamentos de Hardware", "UD01 y UD05 listos para el martes 2.")
+        t("k107", "micro", "GBD", "📝 Repaso fallos", "15m", "Revisar fallos del simulacro GBD", "Restricciones FK y normalización."),
+        t("k108", "tarde", "FH", "📝 Test + Esquemas", "2h", "Repaso final completo Fundamentos de Hardware", "UD01 y UD05 listos para el martes 2.")
       ]
     },
     {
       date: "2027-01-28", label: "Jue 28 ene", badges: ["🏋️ Gym · 1h tarde"],
       tasks: [
-        t("k109", "micro", "DIG", "⚡ +7 Rápido", "15m", "Último repaso esquemas DIG + SOS", "10 min cada uno."),
-        t("k110", "tarde", "IPE", "📝 Repaso final", "1h", "Repaso final esquemas IPE UD01 y UD02", "Leyes, contratos y cálculos.")
+        t("k109", "micro", "DIG", "⚡ +7 Test rápido", "15m", "Último test rápido DIG + SOS", "10 preguntas de cada uno."),
+        t("k110", "tarde", "IPE", "📝 Test + Supuesto", "1h", "Repaso final esquemas IPE UD01 y UD02", "Leyes, contratos y cálculos.")
       ]
     },
     {
       date: "2027-01-29", label: "Vie 29 ene", badges: ["Cuenta atrás -3 días · Foco ISO"],
       tasks: [
-        t("k111", "micro", "ISO", "📝 Mini-test", "15m", "Batería test ISO UT01–UT02", "En el móvil."),
-        t("k112", "tarde", "ISO", "📝 Repaso final", "2h", "Repaso exclusivo ISO: UT01, UT02 y UT03", "Arranque, GRUB, paquetes, Registro y cron.")
+        t("k111", "micro", "ISO", "📝 Test trampa", "15m", "Batería test ISO UT01–UT02", "En el móvil."),
+        t("k112", "tarde", "ISO", "✍️ Test + Comandos", "2h", "Repaso exclusivo ISO: UT01, UT02 y UT03", "Arranque, GRUB, paquetes, Registro y cron.")
       ]
     },
     {
       date: "2027-01-30", label: "Sáb 30 ene", badges: ["Finde · Foco ISO"],
       tasks: [
-        t("k113", "micro", "ISO", "📝 Mini-test", "15m", "Batería test ISO UT04–UT05", "En el móvil."),
-        t("k114", "tarde", "ISO", "📝 Repaso final", "2h", "Repaso exclusivo ISO: UT04, UT05 y comandos", "Usuarios, permisos, chmod/chown y fstab.")
+        t("k113", "micro", "ISO", "📝 Test trampa", "15m", "Batería test ISO UT04–UT05", "En el móvil."),
+        t("k114", "tarde", "ISO", "✍️ Test + Comandos", "2h", "Repaso exclusivo ISO: UT04, UT05 y comandos papel", "Usuarios, permisos, chmod/chown y fstab.")
       ]
     },
     {
       date: "2027-01-31", label: "Dom 31 ene", badges: ["Víspera examen ISO"],
       tasks: [
-        t("k115", "micro", "ISO", "⚡ +7 Rápido", "20m", "Lectura rápida de tarjetas de comandos ISO", "Sin saturarte."),
-        t("k116", "tarde", "ISO", "🧠 Feynman", "1h 30m", "Repaso suave esquemas ISO y descanso temprano", "Preparar DNI, bolígrafos y descansar bien.")
+        t("k115", "micro", "ISO", "⚡ +7 Tarjetas", "20m", "Lectura rápida de tarjetas de comandos ISO", "Sin saturarte."),
+        t("k116", "tarde", "ISO", "🗂️ Repaso suave", "1h 30m", "Repaso suave esquemas ISO y descanso temprano", "Preparar DNI, bolígrafos y descansar bien.")
       ]
     },
     {
@@ -1034,9 +1021,9 @@ function buildInitialDays() {
     {
       date: "2027-02-02", label: "Mar 2 feb", badges: ["🎯 3 EXÁMENES TARDE"],
       tasks: [
-        t("k119", "micro", "DIG", "⚡ +7 Rápido", "25m", "Lectura rápida esquemas DIG UD01 y SOS UD01", "Por la mañana sin agobios."),
+        t("k119", "micro", "DIG", "⚡ +7 Test rápido", "25m", "Lectura rápida esquemas DIG UD01 y SOS UD01", "Por la mañana sin agobios."),
         t("k120", "tarde", "EXAM", "🎯 EXÁMENES", "5h", "15:30 DIG · 17:00 SOS · 18:30 Hardware", "Maratón de tarde."),
-        t("k121", "tarde", "GBD", "⚡ +7 Rápido", "45m", "21:15–22:00 · Esquemas paso a tablas y DDL SQL", "Repaso visual ligero antes de dormir.")
+        t("k121", "tarde", "GBD", "⚡ +7 Visual", "45m", "21:15–22:00 · Esquemas paso a tablas y DDL SQL", "Repaso visual ligero antes de dormir.")
       ]
     },
     {
@@ -1091,7 +1078,7 @@ function loadLocal() {
   document.getElementById("ghToken").value = localStorage.getItem("asir_gh_token") || "";
   document.getElementById("ghGistId").value = localStorage.getItem("asir_gh_gist") || DEFAULT_GIST_ID;
 
-  const raw = localStorage.getItem("asir_plan_v2");
+  const raw = localStorage.getItem("asir_plan_v3");
   if (raw) {
     try {
       const parsed = JSON.parse(raw);
@@ -1112,7 +1099,7 @@ function loadLocal() {
 }
 
 function saveLocal() {
-  localStorage.setItem("asir_plan_v2", JSON.stringify(state));
+  localStorage.setItem("asir_plan_v3", JSON.stringify(state));
 }
 
 function saveCredentialsAndPull() {
@@ -1148,7 +1135,7 @@ async function pullFromGist() {
     const file = data.files && data.files[GIST_FILENAME];
     if (file && file.content) {
       const remote = JSON.parse(file.content);
-      if (remote && Array.isArray(remote.days) && remote.days.length > 0) {
+      if (remote && remote.planVersion === 3 && Array.isArray(remote.days) && remote.days.length > 0) {
         state = remote;
         document.getElementById("madridSelect").value = state.madridWeekend || "2027-01-22";
         saveLocal();
@@ -1173,6 +1160,7 @@ async function pushToGist() {
   }
   setStatus("busy", "Guardando...");
   try {
+    state.planVersion = 3;
     const res = await fetch(`https://api.github.com/gists/${gistId}`, {
       method: "PATCH",
       headers: {
@@ -1279,7 +1267,7 @@ function setFilter(f, el) {
 
 function scrollToToday() {
   const today = todayISO();
-  const el = document.getElementById("day-" + today) || document.getElementById("day-2026-12-12");
+  const el = document.getElementById("day-" + today) || document.getElementById("day-2026-12-13");
   if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -1383,7 +1371,7 @@ function renderDays() {
       ${microTasks.length ? `
         <div class="block-box">
           <div class="block-head">
-            <span>☀️ Micro-bloque · Repaso activo</span>
+            <span>☀️ Micro-bloque · Test + Esquema 5m</span>
             <span class="block-sub">20–25 min sin mirar</span>
           </div>
           ${renderTaskList(microTasks)}
@@ -1394,7 +1382,7 @@ function renderDays() {
         <div class="block-box">
           <div class="block-head">
             <span>🌙 Bloque Tarde / Finde</span>
-            <span class="block-sub">Estudio principal</span>
+            <span class="block-sub">Lectura PDF + Práctica papel</span>
           </div>
           ${renderTaskList(tardeTasks)}
         </div>
